@@ -1,0 +1,68 @@
+{%- comment -%}
+  Markup and styles for one component page. Expects html_code and lit_code
+  (captured from the same component partials the demos use).
+  CSS is read from disk through the fileContents filter (plugins/files.js):
+  shared rules in src/components/css, plain-only rules in
+  src/components/css/<name>.plain.css, Lit-only host rules in
+  src/components/lit/<name>.
+{%- endcomment -%}
+<section class="stack">
+  <h2>Markup and styles</h2>
+  <felt-tabs label="Component markup and styles">
+    <felt-tab text="HTML">
+      <span slot="text">HTML</span>
+      <micro-lighter language="html" controls="copy">
+        <pre class="code"><code>{{ html_code | strip | prettyHtml | escape }}</code></pre>
+      </micro-lighter>
+    </felt-tab>
+    <felt-tab text="Lit">
+      <span slot="text">Lit</span>
+      <micro-lighter language="html" controls="copy">
+        <pre class="code"><code>{{ lit_code | strip | prettyHtml | escape }}</code></pre>
+      </micro-lighter>
+    </felt-tab>
+    {%- if jsx_code -%}
+    <felt-tab text="JSX">
+      <span slot="text">JSX</span>
+      <micro-lighter language="jsx" controls="copy">
+        <pre class="code"><code>{{ jsx_code | strip | prettyJsx | escape }}</code></pre>
+      </micro-lighter>
+    </felt-tab>
+    {%- endif -%}
+    <felt-tab text="CSS"><span slot="text">CSS</span>
+      {%- for css_component in page.component_css -%}
+        {%- assign css_path = "src/components/css/" | append: css_component | append: ".css" -%}
+        {%- assign css = css_path | fileContents -%}
+        {%- if css != "" -%}
+        <h3 class="code-file">{{ css_component }}.css</h3>
+        <micro-lighter language="css" controls="copy">
+          <pre class="code"><code>{{ css | strip | escape }}</code></pre>
+        </micro-lighter>
+        {%- endif -%}
+        {%- assign has_plain_css = false -%}
+        {%- for plain_component in page.plain_css -%}
+          {%- if plain_component == css_component -%}{%- assign has_plain_css = true -%}{%- endif -%}
+        {%- endfor -%}
+        {%- if has_plain_css -%}
+          {%- assign css_plain_path = "src/components/css/" | append: css_component | append: ".plain.css" -%}
+          {%- assign css_plain = css_plain_path | fileContents -%}
+          {%- if css_plain != "" -%}
+        <h3 class="code-file">{{ css_component }}.plain.css</h3>
+        <micro-lighter language="css" controls="copy">
+          <pre class="code"><code>{{ css_plain | strip | escape }}</code></pre>
+        </micro-lighter>
+          {%- endif -%}
+        {%- endif -%}
+        {%- assign css_host_path = "src/components/lit/" | append: css_component | append: "/" | append: css_component | append: ".host.css" -%}
+        {%- assign css_host = css_host_path | fileContents -%}
+        {%- if css_host != "" -%}
+        <h3 class="code-file">{{ css_component }}.host.css</h3>
+        <micro-lighter language="css" controls="copy">
+          <pre class="code"><code>{{ css_host | strip | escape }}</code></pre>
+        </micro-lighter>
+        {%- endif -%}
+      {%- endfor -%}
+      <p>The shared file serves both renderings: linked for HTML, inlined with <code>unsafeCSS</code> for Lit. The <code>.plain.css</code> file is document-only rules for the plain markup, linked only where that markup renders. The <code>.host.css</code> file is Lit-only: <code>:host</code>, <code>slot</code>, and <code>::slotted()</code> cannot match in document CSS, so the element imports it separately.</p>
+    </felt-tab>
+  </felt-tabs>
+</section>

@@ -1,0 +1,31 @@
+{%- comment -%}
+  Call to action. Props: impl (html|lit), cta_variant
+  (primary|secondary|tertiary|arrow), cta_label, cta_href, cta_icon,
+  cta_icon_set, cta_icon_position (start|end).
+
+  The icon is an attribute API: felt-icon renders the icon/icon-set fallback
+  inside the icon slot. A light-DOM <felt-icon slot="icon"> overrides it for a
+  custom icon.
+{%- endcomment -%}
+{%- assign cta_variant_value = cta_variant | default: "primary" -%}
+{%- assign cta_label_value = cta_label | default: "Call to action" -%}
+{%- assign cta_href_value = cta_href | default: "#" -%}
+{%- assign cta_icon_value = cta_icon | default: "question-mark-circle" -%}
+{%- assign cta_icon_set_value = cta_icon_set | default: "ui" -%}
+{%- assign cta_icon_position_value = cta_icon_position | default: "end" -%}
+{%- if cta_variant_value == "arrow" -%}{%- assign cta_icon_value = "arrow-right" -%}{%- endif -%}
+{%- if impl == "lit" -%}
+<felt-call-to-action href="{{ cta_href_value }}" variant="{{ cta_variant_value }}" icon="{{ cta_icon_value }}" icon-set="{{ cta_icon_set_value }}" icon-position="{{ cta_icon_position_value }}">{{ cta_label_value }}</felt-call-to-action>
+{%- else -%}
+{%- capture cta_icon_markup -%}
+  {%- if cta_icon_value != "" -%}
+  {%- assign cta_icon_svg = cta_icon_set_value | iconSvg: cta_icon_value -%}
+  <svg class="icon icon-md" viewBox="{{ cta_icon_svg.viewBox }}" aria-hidden="true">{{ cta_icon_svg.content }}</svg>
+  {%- endif -%}
+{%- endcapture -%}
+<a class="cta cta-{{ cta_variant_value }}" href="{{ cta_href_value }}">
+  {%- if cta_icon_position_value == "start" %}{{ cta_icon_markup }}{% endif %}
+  <span class="cta-label">{{ cta_label_value }}</span>
+  {%- unless cta_icon_position_value == "start" %}{{ cta_icon_markup }}{% endunless %}
+</a>
+{%- endif -%}

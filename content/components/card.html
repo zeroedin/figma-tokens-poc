@@ -1,0 +1,88 @@
+---
+title: Card
+layout: default
+mode_plane: namespaced
+component_css: [card]
+plain_css: [card]
+demo_css: [tabs]
+---
+
+<h1>Card</h1>
+<p>Recreated from the Felt v1 Figma file (nodes 2655:311, 2655:460, 2655:494). Every value — surface, border, radius, spacing, type — is a <code>--felt-*</code> token. Density-sensitive values use the <code>--felt-density-*</code> fallback chain; mode-sensitive values use the namespaced <code>--felt-mode-*</code> chain.</p>
+
+<section class="stack">
+  <h2>Default</h2>
+  <div class="compare">
+    <div>
+      <p class="impl-label">Plain HTML</p>
+      {% assign impl = "html" %}{% assign card_variant = "default" %}{% include "partials/components/card" %}
+    </div>
+    <div>
+      <p class="impl-label">Lit web component</p>
+      {% assign impl = "lit" %}{% include "partials/components/card" %}
+    </div>
+  </div>
+</section>
+
+<section class="stack">
+  <h2>Secondary</h2>
+  <div class="compare">
+    <div>
+      <p class="impl-label">Plain HTML</p>
+      {% assign impl = "html" %}{% assign card_variant = "secondary" %}{% include "partials/components/card" %}
+    </div>
+    <div>
+      <p class="impl-label">Lit web component</p>
+      {% assign impl = "lit" %}{% include "partials/components/card" %}
+    </div>
+  </div>
+</section>
+
+<section class="stack glass-showcase" data-felt-mode="glass">
+  <h2>Glass mode</h2>
+  <p>This section sets <code>data-felt-mode="glass"</code>. The card has no glass variant; it consumes the namespaced <code>--felt-mode-*</code> tokens set by the container and falls back to the standard tokens outside the mode.</p>
+  <div class="compare">
+    <div>
+      <p class="impl-label">Plain HTML</p>
+      {% assign impl = "html" %}{% assign card_variant = "default" %}{% include "partials/components/card" %}
+    </div>
+    <div>
+      <p class="impl-label">Lit web component</p>
+      {% assign impl = "lit" %}{% assign card_variant = "default" %}{% include "partials/components/card" %}
+    </div>
+  </div>
+</section>
+
+<section class="stack">
+  <h2>Density</h2>
+  <p>The same card under each scoped density. The scope sets <code>--felt-density-*</code>; the card keeps inheriting global base tokens underneath.</p>
+  <div class="card-grid">
+    <div data-felt-density-scope="compact">
+      <p class="impl-label">compact</p>
+      {% assign impl = "html" %}{% assign card_variant = "default" %}{% include "partials/components/card" %}
+    </div>
+    <div>
+      <p class="impl-label">default (no scope)</p>
+      {% assign impl = "html" %}{% assign card_variant = "default" %}{% include "partials/components/card" %}
+    </div>
+    <div data-felt-density-scope="spacious">
+      <p class="impl-label">spacious</p>
+      {% assign impl = "html" %}{% assign card_variant = "default" %}{% include "partials/components/card" %}
+    </div>
+  </div>
+</section>
+
+{% assign impl = "html" %}{% assign card_variant = "default" %}{% assign card_heading_tag = "h3" %}
+{% capture card_html_code %}{% include "partials/components/card" %}{% endcapture %}
+{% assign impl = "lit" %}
+{% capture card_lit_code %}{% include "partials/components/card" %}{% endcapture %}
+{% capture card_jsx_code %}
+<Card
+  variant="default"
+  title="Heading, sm"
+  body="Body, md lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eleifend elit sed est egestas, a sollicitudin mauris tincidunt."
+  footer="Footer"
+/>
+{% endcapture %}
+{% assign html_code = card_html_code %}{% assign lit_code = card_lit_code %}{% assign jsx_code = card_jsx_code %}
+{% include "partials/markup" %}

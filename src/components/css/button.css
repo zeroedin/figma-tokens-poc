@@ -1,0 +1,206 @@
+/*
+ * Felt button — verified against Figma:
+ *   Primary Default   3:31
+ *   Primary Hover     2838:2493
+ *   Primary Disabled  2838:2536
+ *   Secondary Default 2840:977
+ *   Ghost Default     2838:2598
+ */
+
+@layer components.button {
+  .button {
+    --_button-gap: var(
+      --felt-button-gap,
+      var(--felt-density-space-fluid-xs, var(--felt-space-fluid-xs))
+    );
+    --_button-padding-inline: var(
+      --felt-button-padding-inline,
+      var(
+        --felt-density-space-interactive-horizontal-action,
+        var(--felt-space-interactive-horizontal-action)
+      )
+    );
+    --_button-padding-block: var(
+      --felt-button-padding-block,
+      var(
+        --felt-density-space-interactive-vertical,
+        var(--felt-space-interactive-vertical)
+      )
+    );
+    --_button-radius: var(
+      --felt-button-radius,
+      var(
+        --felt-density-border-radius-interactive-action,
+        var(--felt-border-radius-interactive-action)
+      )
+    );
+    --_button-fill: var(--felt-button-fill, var(--felt-color-fill-interactive-default));
+    --_button-text: var(--felt-button-text, var(--felt-color-text-on-interactive));
+    --_button-border-width: var(--felt-button-border-width, 0);
+    --_button-border-color: var(--felt-button-border-color, transparent);
+    --_button-ring-width: var(--felt-button-ring-width, 0px);
+    --_button-ring-color: var(--felt-button-ring-color, transparent);
+    --_button-font-size: var(
+      --felt-button-font-size,
+      var(--felt-density-font-size-body-md, var(--felt-font-size-body-md))
+    );
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--_button-gap);
+    padding-inline: var(--_button-padding-inline);
+    padding-block: var(--_button-padding-block);
+    border: var(--_button-border-width) solid var(--_button-border-color);
+    border-radius: var(--_button-radius);
+    background: var(--_button-fill);
+    color: var(--_button-text);
+    font-family: var(--felt-font-family-body);
+    font-size: var(--_button-font-size);
+    font-weight: var(--felt-font-weight-body-default);
+    line-height: var(--felt-font-line-height-body);
+    white-space: nowrap;
+    cursor: pointer;
+
+    /*
+     * Border thickness changes must never reflow the button or change its
+     * silhouette. Hover and pressed borders are painted as a ring inside the
+     * border box: the box keeps its default border, and the ring adds the
+     * difference inward, so the outer size and text position are unchanged.
+     */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: var(--_button-ring-width) solid var(--_button-ring-color);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    &:hover:not(:disabled) {
+      --_button-fill: var(--felt-color-fill-interactive-hover);
+    }
+
+    &:active:not(:disabled) {
+      --_button-fill: var(--felt-color-fill-interactive-pressed);
+    }
+
+    &:focus-visible {
+      --_button-fill: var(--felt-color-fill-interactive-focus);
+
+      outline: var(--felt-border-width-interactive-focus-ring) solid
+        var(--felt-color-border-focus-ring);
+      outline-offset: var(--felt-space-fluid-xxs);
+    }
+
+    /* Primary disabled: Figma 2838:2536 — disabled fill, on-disabled text. */
+    &:disabled {
+      --_button-fill: var(--felt-color-fill-disabled);
+      --_button-text: var(--felt-color-text-on-disabled);
+      --_button-font-size: var(--felt-font-size-body-sm);
+      --_button-border-width: 0;
+      --_button-ring-width: 0;
+
+      cursor: not-allowed;
+    }
+
+    /*
+     * Secondary: Figma draws its stroke inside the frame (Default and Hover
+     * are both 40px tall), so the border is painted as an inset ring and the
+     * element border stays 0. That matches the stroke alignment, keeps the
+     * height equal to a borderless button, and means hover/pressed only
+     * repaint the ring.
+     */
+    &.button-secondary {
+      --_button-fill: transparent;
+      --_button-text: var(--felt-color-text-interactive-default);
+      --_button-border-width: 0;
+      --_button-ring-width: var(--felt-border-width-interactive-default);
+      --_button-ring-color: var(--felt-color-border-interactive-default);
+
+      /* Figma 2840:985 — text and ring move to the hover tokens; no fill. */
+      &:hover:not(:disabled) {
+        --_button-fill: transparent;
+        --_button-text: var(--felt-color-text-interactive-hover);
+        --_button-ring-width: var(--felt-border-width-interactive-hover);
+        --_button-ring-color: var(--felt-color-border-interactive-hover);
+      }
+
+      /* Figma 2910:1711 — unlike hover, pressed adds the subtle pressed fill. */
+      &:active:not(:disabled) {
+        --_button-fill: var(--felt-color-fill-interactive-subtle-pressed);
+        --_button-text: var(--felt-color-text-interactive-pressed);
+        --_button-ring-width: var(--felt-border-width-interactive-pressed);
+        --_button-ring-color: var(--felt-color-border-interactive-pressed);
+      }
+
+      &:focus-visible {
+        --_button-fill: transparent;
+      }
+
+      /* Figma 2840:1020 — transparent fill, disabled text, 1px disabled ring. */
+      &:disabled {
+        --_button-fill: transparent;
+        --_button-text: var(--felt-color-text-disabled);
+        --_button-ring-width: var(--felt-border-width-thin);
+        --_button-ring-color: var(--felt-color-border-disabled);
+      }
+    }
+
+    &.button-ghost {
+      --_button-fill: var(--felt-color-fill-interactive-subtle-default);
+      --_button-text: var(--felt-color-text-interactive-default);
+
+      /* Figma 2838:2606 — subtle hover fill plus the hover text colour. */
+      &:hover:not(:disabled) {
+        --_button-fill: var(--felt-color-fill-interactive-subtle-hover);
+        --_button-text: var(--felt-color-text-interactive-hover);
+      }
+
+      &:active:not(:disabled) {
+        --_button-fill: var(--felt-color-fill-interactive-subtle-pressed);
+        --_button-text: var(--felt-color-text-interactive-pressed);
+      }
+
+      &:focus-visible {
+        --_button-fill: var(--felt-color-fill-interactive-subtle-default);
+      }
+
+      /* Figma 2838:2632 — no fill, disabled text. */
+      &:disabled {
+        --_button-fill: transparent;
+        --_button-text: var(--felt-color-text-disabled);
+      }
+    }
+
+    /* Close is icon-only, so Figma binds icon tokens rather than text tokens
+       (9:1155 default, 9:1156 hover, 2910:1847 pressed). */
+    &.button-close {
+      --_button-fill: var(--felt-color-fill-interactive-subtle-default);
+      --_button-text: var(--felt-color-icon-interactive-subtle-default);
+      --_button-padding-inline: var(--felt-space-interactive-horizontal-subtle);
+      --_button-border-width: 0;
+
+      &:hover:not(:disabled) {
+        --_button-fill: var(--felt-color-fill-interactive-subtle-hover);
+        --_button-text: var(--felt-color-icon-interactive-subtle-hover);
+      }
+
+      &:active:not(:disabled) {
+        --_button-fill: var(--felt-color-fill-interactive-subtle-pressed);
+        --_button-text: var(--felt-color-icon-interactive-pressed);
+      }
+
+      &:focus-visible {
+        --_button-fill: var(--felt-color-fill-interactive-subtle-default);
+      }
+
+      /* Figma 9:1159 — no fill, disabled icon. */
+      &:disabled {
+        --_button-fill: transparent;
+        --_button-text: var(--felt-color-icon-disabled);
+      }
+    }
+  }
+}

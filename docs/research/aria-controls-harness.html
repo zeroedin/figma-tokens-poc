@@ -1,0 +1,144 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>aria-controls research</title>
+</head>
+<body>
+  <h1>aria-controls research</h1>
+
+  <!-- A: light-DOM native button, same tree -->
+  <button id="a1" aria-controls="panel-a1" aria-expanded="false">A light hidden</button>
+  <div id="panel-a1" hidden>Panel A1 hidden</div>
+  <button id="a2" aria-controls="panel-a2" aria-expanded="true">A light visible</button>
+  <div id="panel-a2">Panel A2 visible</div>
+  <button id="a3" aria-expanded="true">A light property</button>
+  <div id="panel-a3">Panel A3 property</div>
+
+  <!-- B: Direction 1 shadow button, panel in parent document -->
+  <x-shadow-button id="b1" label="B shadow hidden" controls="panel-b1" expanded="false"></x-shadow-button>
+  <div id="panel-b1" hidden>Panel B1 hidden</div>
+  <x-shadow-button id="b2" label="B shadow visible" controls="panel-b2" expanded="true"></x-shadow-button>
+  <div id="panel-b2">Panel B2 visible</div>
+  <x-shadow-button id="b3" label="B shadow untilfound" controls="panel-b3" expanded="false"></x-shadow-button>
+  <div id="panel-b3" hidden="until-found">Panel B3 until found</div>
+  <x-shadow-button id="b4" label="B shadow attr only" expanded="false"></x-shadow-button>
+  <div id="panel-b4" hidden>Panel B4 hidden</div>
+
+  <!-- C: Direction 1 shadow button + aria-details -->
+  <x-shadow-button id="c1" label="C shadow details" details="panel-c1" expanded="true"></x-shadow-button>
+  <div id="panel-c1">Panel C1 details</div>
+
+  <!-- D: Direction 1 shadow button + popover invoker -->
+  <div id="popover-d" popover>Popover D</div>
+  <x-shadow-button id="d1" label="D shadow popover" expanded="false"></x-shadow-button>
+
+  <!-- E: Direction 2 host-as-button, same tree -->
+  <x-host-button id="e1" aria-controls="panel-e1" aria-expanded="false">E host hidden</x-host-button>
+  <div id="panel-e1" hidden>Panel E1 hidden</div>
+  <x-host-button id="e2" aria-controls="panel-e2" aria-expanded="true">E host visible</x-host-button>
+  <div id="panel-e2">Panel E2 visible</div>
+
+  <!-- F: Direction 1 shadow button + panel in the same shadow root -->
+  <x-shadow-panel id="f1"></x-shadow-panel>
+
+  <script>
+    class XShadowButton extends HTMLElement {
+      static observedAttributes = ['label', 'controls', 'details', 'expanded'];
+
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' }).innerHTML = '<button></button>';
+      }
+
+      connectedCallback() {
+        this.update();
+      }
+
+      attributeChangedCallback() {
+        this.update();
+      }
+
+      update() {
+        const button = this.shadowRoot?.querySelector('button');
+        if (!button) return;
+
+        button.textContent = this.getAttribute('label') || 'shadow';
+        button.setAttribute('aria-expanded', this.getAttribute('expanded') || 'false');
+
+        const controls = this.getAttribute('controls');
+        const control = controls ? document.getElementById(controls) : null;
+        button.ariaControlsElements = control ? [control] : [];
+
+        const details = this.getAttribute('details');
+        const detail = details ? document.getElementById(details) : null;
+        button.ariaDetailsElements = detail ? [detail] : [];
+
+        // b4: the ID string alone, which cannot resolve across the shadow root.
+        if (this.id === 'b4') button.setAttribute('aria-controls', 'panel-b4');
+
+        // d1: the popover invoker; popover-d is before this element.
+        if (this.id === 'd1') {
+          const popover = document.getElementById('popover-d');
+          if (popover) {
+            button.popoverTargetElement = popover;
+          }
+        }
+      }
+    }
+
+    customElements.define('x-shadow-button', XShadowButton);
+
+    document.getElementById('a3').ariaControlsElements = [
+      document.getElementById('panel-a3'),
+    ];
+
+    class XHostButton extends HTMLElement {
+      connectedCallback() {
+        if (!this.hasAttribute('role')) this.setAttribute('role', 'button');
+        if (!this.hasAttribute('tabindex')) this.tabIndex = 0;
+      }
+    }
+
+    customElements.define('x-host-button', XHostButton);
+
+    class XShadowPanel extends HTMLElement {
+      constructor() {
+        super();
+        const shadow = this.attachShadow({ mode: 'open' });
+        shadow.innerHTML = `
+          <button aria-controls="panel-f" aria-expanded="true">F shadow same tree</button>
+          <div id="panel-f">Panel F same shadow tree</div>
+          <button id="f2-button" aria-expanded="true">F2 shadow same tree property</button>
+          <div id="panel-f2">Panel F2 same shadow tree property</div>
+        `;
+      }
+
+      connectedCallback() {
+        const shadow = this.shadowRoot;
+        shadow.getElementById('f2-button').ariaControlsElements = [
+          shadow.getElementById('panel-f2'),
+        ];
+      }
+    }
+
+    customElements.define('x-shadow-panel', XShadowPanel);
+
+    // G: Direction 1 shadow button with a panel in an ancestor shadow root.
+    const outerHost = document.createElement('div');
+    const outer = outerHost.attachShadow({ mode: 'open' });
+    outer.innerHTML = `
+      <x-shadow-button id="g1" label="G shadow parent shadow" expanded="true"></x-shadow-button>
+      <div id="panel-g">Panel G in ancestor shadow root</div>
+    `;
+    document.body.append(outerHost);
+
+    customElements.whenDefined('x-shadow-button').then(() => {
+      const g = outer.getElementById('g1');
+      const gInner = g?.shadowRoot?.querySelector('button');
+      const gPanel = outer.getElementById('panel-g');
+      if (gInner && gPanel) gInner.ariaControlsElements = [gPanel];
+    });
+  </script>
+</body>
+</html>

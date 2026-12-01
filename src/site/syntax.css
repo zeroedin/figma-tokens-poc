@@ -1,0 +1,9 @@
+/*
+ * MicroLighter theme. Imported into a layer so the site and component layers
+ * keep control of the code-block surface and typography; the theme only
+ * supplies the --syntax-* token colours and ::highlight() rules.
+ *
+ * The custom element itself is resolved through the page import map:
+ *   "microlighter/": "https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/"
+ */
+@import url("https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/themes/github.css") layer(syntax-theme);

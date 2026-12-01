@@ -1,0 +1,10 @@
+/* Lit-only host rules. `:host` cannot match in document CSS, so this file is
+   imported by the element and is never linked on a page. */
+@layer components.menu-toggle {
+  :host {
+    /* The host is the containing block for the absolute .menu panel and its
+       inline box matches the .menu-toggle wrapper in menu-toggle.plain.css. */
+    display: inline-flex;
+    position: relative;
+  }
+}

@@ -1,0 +1,78 @@
+/*
+ * Menu panel and items — Figma Menu / Menu Toggle page (4:153):
+ * Menu 2677:2255, .MenuItem Default 2674:1970, Hover 2674:1976.
+ *
+ * This is a popover menu, not a select. Items are role="menuitem"; keyboard
+ * and focus management live in src/components/lib/menu.ts (APG Menu Button
+ * pattern). The felt-menu-item host is styled by its tag, not a class.
+ */
+
+@layer components.menu {
+  .menu {
+    position: absolute;
+    inset-block-start: calc(100% + var(--felt-space-fluid-xs));
+    inset-inline-start: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: var(--felt-space-fluid-xs);
+    min-inline-size: max-content;
+    margin: 0;
+    padding: var(--felt-space-fluid-xs);
+    list-style: none;
+    border-radius: var(--felt-border-radius-sm);
+    background: var(--felt-color-surface-floating);
+    color: var(--felt-color-text-primary);
+    box-shadow:
+      var(--felt-effect-size-50) var(--felt-effect-size-70)
+      calc(var(--felt-effect-blur-30) / 2) var(--felt-effect-size-60)
+      var(--felt-color-shadow-md);
+  }
+
+  .menu[hidden] {
+    display: none;
+  }
+
+  .menu [role="menuitem"],
+  felt-menu-item {
+    display: flex;
+    align-items: center;
+    gap: var(--felt-space-fluid-xs);
+    inline-size: 100%;
+    padding-inline: var(--felt-space-fluid-lg);
+    padding-block: var(--felt-space-fluid-sm);
+    border: 0;
+    border-radius: var(--felt-border-radius-xs);
+    background: var(--felt-color-fill-interactive-subtle-default);
+    color: var(--felt-color-text-primary);
+    font-family: var(--felt-font-family-body);
+    font-size: var(--felt-font-size-body-md);
+    font-weight: var(--felt-font-weight-body-default);
+    line-height: var(--felt-font-line-height-body);
+    text-align: start;
+    cursor: pointer;
+
+    &:hover:not(:disabled):not([disabled]):not([aria-disabled="true"]),
+    &:focus-visible {
+      background: var(--felt-color-fill-interactive-subtle-hover);
+    }
+
+    &:focus-visible {
+      outline: var(--felt-border-width-interactive-focus-ring) solid
+        var(--felt-color-border-focus-ring);
+      outline-offset: calc(var(--felt-border-width-interactive-focus-ring) * -1);
+    }
+
+    &[aria-checked="true"] {
+      font-weight: var(--felt-font-weight-body-medium);
+    }
+
+    &:disabled,
+    &[disabled],
+    &[aria-disabled="true"] {
+      background: transparent;
+      color: var(--felt-color-text-disabled);
+      cursor: not-allowed;
+    }
+  }
+}

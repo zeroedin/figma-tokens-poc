@@ -1,0 +1,13 @@
+---
+title: Modes demo
+layout: default
+component_css: [alert, button, card, icon, menu, menu-toggle]
+scripts: [menu, modes-demo]
+---
+
+<p class="impl-label">Lit web components · <a href="./html/" data-modes-version-link>Plain HTML version</a></p>
+<p>Switch scheme, mode, and density below. The controls apply to the demo board only; the page chrome stays on the site defaults.</p>
+
+{% include "partials/modes-controls" %}
+
+{% assign impl = "lit" %}{% include "partials/board-modes" %}

@@ -1,0 +1,11 @@
+title: "Felt Tokens POC"
+baseURL: "http://localhost:3000"
+
+build:
+  output: "_site"
+  clean: true
+
+content:
+  formats: ["md", "html"]
+
+sitemap: false

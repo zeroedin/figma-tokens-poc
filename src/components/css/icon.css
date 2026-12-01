@@ -1,0 +1,70 @@
+@layer components.icon {
+  .icon {
+    --icon-size: var(--felt-icon-size-sm);
+
+    inline-size: var(--icon-size);
+    block-size: var(--icon-size);
+    flex-shrink: 0;
+    aspect-ratio: 1 / 1;
+    fill: currentColor;
+  }
+
+  /* Micron sizes: 8, 12, 14 */
+  .icon-2xs {
+    --icon-size: var(--felt-icon-size-2xs);
+  }
+
+  .icon-xs {
+    --icon-size: var(--felt-icon-size-xs);
+  }
+
+  .icon-sm {
+    --icon-size: var(--felt-icon-size-sm);
+  }
+
+  /* UI sizes: 14, 16, 18, 20 */
+  .icon-md {
+    --icon-size: var(--felt-icon-size-md);
+  }
+
+  .icon-lg {
+    --icon-size: var(--felt-icon-size-lg);
+  }
+
+  .icon-xl {
+    --icon-size: var(--felt-icon-size-xl);
+  }
+
+  /* Standard sizes: 24 … 128 */
+  .icon-2xl {
+    --icon-size: var(--felt-icon-size-2xl);
+  }
+
+  .icon-3xl {
+    --icon-size: var(--felt-icon-size-3xl);
+  }
+
+  .icon-4xl {
+    --icon-size: var(--felt-icon-size-4xl);
+  }
+
+  .icon-5xl {
+    --icon-size: var(--felt-icon-size-5xl);
+  }
+
+  .icon-6xl {
+    --icon-size: var(--felt-icon-size-6xl);
+  }
+
+  .icon-7xl {
+    --icon-size: var(--felt-icon-size-7xl);
+  }
+
+  .icon-8xl {
+    --icon-size: var(--felt-icon-size-8xl);
+  }
+
+  .icon-9xl {
+    --icon-size: var(--felt-icon-size-9xl);
+  }
+}

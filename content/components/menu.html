@@ -1,0 +1,72 @@
+---
+title: Menu
+layout: default
+component_css: [menu, menu-toggle, icon]
+plain_css: [menu-toggle]
+demo_css: [tabs]
+scripts: [menu]
+---
+
+<h1>Menu and menu toggle</h1>
+<p>From the Menu / Menu Toggle page (<code>4:153</code>): a toggle button plus a popover menu. This is deliberately <strong>not</strong> a select — a select is a form control that owns a value, while this is a disclosure that opens a menu of items. The markup, roles, and keyboard behaviour follow the <a href="https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/">APG Menu Button pattern</a>: <code>aria-haspopup="menu"</code>, <code>aria-expanded</code>, <code>role="menu"</code>, <code>role="menuitem"</code> with <code>tabindex="-1"</code>, arrow-key roving focus, Home/End, Escape returning focus to the button, and outside-click dismissal.</p>
+<p>The plain-HTML rendering pairs the toggle and menu structurally inside <code>.menu-toggle</code>. The Lit rendering is a compound <code>felt-menu-toggle</code>: the native button and the <code>role="menu"</code> panel share one shadow root, so <code>aria-controls</code> and <code>aria-expanded</code> resolve without crossing a root boundary. The menu items stay in the light DOM as <code>&lt;felt-menu-item&gt;</code> elements and are slotted into the panel; the item exposes its <code>menuitem</code> role through <code>ElementInternals</code>, carries <code>tabindex="-1"</code>, and handles Enter/Space activation. External elements still cannot point into the shadow root without <code>referenceTarget</code>, but the button-to-menu relationship is native.</p>
+
+<section class="stack">
+  <h2>Default</h2>
+  <div class="compare">
+    <div>
+      <p class="impl-label">Plain HTML</p>
+      {% assign impl = "html" %}{% assign menu_label = "Control" %}{% assign menu_panel_label = "Control menu" %}{% assign menu_items = "Control,Option,Disabled item" %}{% assign menu_disabled_items = "Disabled item" %}{% assign menu_open = false %}{% assign menu_disabled = false %}{% assign menu_show_panel = true %}
+      {% include "partials/components/menu" %}
+    </div>
+    <div>
+      <p class="impl-label">Lit web component</p>
+      {% assign impl = "lit" %}{% include "partials/components/menu" %}
+    </div>
+  </div>
+</section>
+
+<section class="stack">
+  <h2>Open</h2>
+  <p>The panel uses <code>--felt-color-surface-floating</code>, the <code>sm</code> radius, and the <code>md</code> shadow. Items use the <code>xs</code> radius with the subtle hover fill, as in Figma.</p>
+  <div class="compare">
+    <div>
+      <p class="impl-label">Plain HTML</p>
+      {% assign impl = "html" %}{% assign menu_panel_label = "Example menu" %}{% assign menu_items = "Control,Option" %}{% assign menu_disabled_items = "" %}{% assign menu_open = true %}{% assign menu_disabled = false %}{% assign menu_show_panel = true %}
+      {% include "partials/components/menu" %}
+    </div>
+    <div>
+      <p class="impl-label">Lit web component</p>
+      {% assign impl = "lit" %}{% include "partials/components/menu" %}
+    </div>
+  </div>
+</section>
+
+<section class="stack">
+  <h2>Disabled</h2>
+  <div class="compare">
+    <div>
+      <p class="impl-label">Plain HTML</p>
+      {% assign impl = "html" %}{% assign menu_label = "Control" %}{% assign menu_disabled = true %}{% assign menu_open = false %}{% assign menu_show_panel = false %}
+      {% include "partials/components/menu" %}
+    </div>
+    <div>
+      <p class="impl-label">Lit web component</p>
+      {% assign impl = "lit" %}{% include "partials/components/menu" %}
+    </div>
+  </div>
+</section>
+
+{% assign impl = "html" %}{% assign menu_label = "Control" %}{% assign menu_panel_label = "Control menu" %}{% assign menu_items = "Control,Option,Disabled item" %}{% assign menu_disabled_items = "Disabled item" %}{% assign menu_open = false %}{% assign menu_disabled = false %}{% assign menu_show_panel = true %}
+{% capture menu_html_code %}{% include "partials/components/menu" %}{% endcapture %}
+{% assign impl = "lit" %}
+{% capture menu_lit_code %}{% include "partials/components/menu" %}{% endcapture %}
+{% capture menu_jsx_code %}
+<MenuToggle label="Control" panelLabel="Control menu">
+  <MenuItem>Control</MenuItem>
+  <MenuItem>Option</MenuItem>
+  <MenuItem disabled>Disabled item</MenuItem>
+</MenuToggle>
+{% endcapture %}
+{% assign html_code = menu_html_code %}{% assign lit_code = menu_lit_code %}{% assign jsx_code = menu_jsx_code %}
+{% include "partials/markup" %}

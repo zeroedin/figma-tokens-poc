@@ -1,0 +1,149 @@
+---
+title: Icon
+layout: default
+component_css: [icon]
+demo_css: [tabs]
+---
+
+<h1>Icon</h1>
+<p>Official icons from <a href="https://github.com/RedHat-UX/red-hat-icons">@rhds/icons</a>, in the <code>microns</code>, <code>ui</code>, <code>standard</code>, and <code>social</code> sets. The 14 <code>--felt-icon-size-*</code> tokens map one-to-one to the Figma sizes: 8–14 (micron), 14–20 (UI), and 24–128 (standard).</p>
+<p><code>felt-icon</code> takes <code>set</code>, <code>icon</code>, <code>size</code>, <code>accessible-label</code>, and <code>loading</code> (lazy by default). It imports the set/icon module on demand and defaults to the set's size: standard 40px, UI 16px, microns 12px, social 24px. The plain-HTML rendering inlines the same official SVG through a Node plugin, so both renderings share one source. Decorative by default; <code>accessible-label</code> makes the icon an image with that label.</p>
+<p>The element also ships a server entry (<code>felt-icon.ssr.ts</code>) that installs an icon registry before rendering, mirroring the rh-icon SSR split; the browser entry has no top-level await.</p>
+
+<section class="stack">
+  <h2>Micron</h2>
+  <p>Figma micron sizes 8, 12, and 14. Set <code>microns</code>, icon <code>close</code>.</p>
+  {% assign icon_set = "microns" %}{% assign icon_name = "close" %}{% assign icon_sizes = "2xs,xs,sm" | split: "," %}{% assign icon_px = "8,12,14" | split: "," %}
+  <div class="compare">
+    <div>
+      <p class="impl-label">Plain HTML</p>
+      {% assign impl = "html" %}
+      <div class="icon-row">
+        {% for icon_size in icon_sizes %}
+          <div class="icon-specimen">
+            <span class="icon-tile">{% include "partials/components/icon" %}</span>
+            <span class="impl-label">{{ icon_px[forloop.index0] }} · {{ icon_size }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div>
+      <p class="impl-label">Lit web component</p>
+      {% assign impl = "lit" %}
+      <div class="icon-row">
+        {% for icon_size in icon_sizes %}
+          <div class="icon-specimen">
+            <span class="icon-tile">{% include "partials/components/icon" %}</span>
+            <span class="impl-label">{{ icon_px[forloop.index0] }} · {{ icon_size }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stack">
+  <h2>UI</h2>
+  <p>Figma UI sizes 14, 16, 18, and 20. Set <code>ui</code>, icon <code>question-mark-circle</code>.</p>
+  {% assign icon_set = "ui" %}{% assign icon_name = "question-mark-circle" %}{% assign icon_sizes = "sm,md,lg,xl" | split: "," %}{% assign icon_px = "14,16,18,20" | split: "," %}
+  <div class="compare">
+    <div>
+      <p class="impl-label">Plain HTML</p>
+      {% assign impl = "html" %}
+      <div class="icon-row">
+        {% for icon_size in icon_sizes %}
+          <div class="icon-specimen">
+            <span class="icon-tile">{% include "partials/components/icon" %}</span>
+            <span class="impl-label">{{ icon_px[forloop.index0] }} · {{ icon_size }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div>
+      <p class="impl-label">Lit web component</p>
+      {% assign impl = "lit" %}
+      <div class="icon-row">
+        {% for icon_size in icon_sizes %}
+          <div class="icon-specimen">
+            <span class="icon-tile">{% include "partials/components/icon" %}</span>
+            <span class="impl-label">{{ icon_px[forloop.index0] }} · {{ icon_size }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stack">
+  <h2>Standard</h2>
+  <p>Figma standard sizes 24, 32, 40, 48, 64, 80, 96, and 128. Set <code>standard</code>, icon <code>ai-experience</code>.</p>
+  {% assign icon_set = "standard" %}{% assign icon_name = "ai-experience" %}{% assign icon_sizes = "2xl,3xl,4xl,5xl,6xl,7xl,8xl,9xl" | split: "," %}{% assign icon_px = "24,32,40,48,64,80,96,128" | split: "," %}
+  <div class="compare">
+    <div>
+      <p class="impl-label">Plain HTML</p>
+      {% assign impl = "html" %}
+      <div class="icon-row">
+        {% for icon_size in icon_sizes %}
+          <div class="icon-specimen">
+            <span class="icon-tile icon-tile-brand">{% include "partials/components/icon" %}</span>
+            <span class="impl-label">{{ icon_px[forloop.index0] }} · {{ icon_size }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div>
+      <p class="impl-label">Lit web component</p>
+      {% assign impl = "lit" %}
+      <div class="icon-row">
+        {% for icon_size in icon_sizes %}
+          <div class="icon-specimen">
+            <span class="icon-tile icon-tile-brand">{% include "partials/components/icon" %}</span>
+            <span class="impl-label">{{ icon_px[forloop.index0] }} · {{ icon_size }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stack">
+  <h2>UI set</h2>
+  <p>Several icons from the UI set at <code>md</code>.</p>
+  {% assign icon_set = "ui" %}{% assign icon_size = "md" %}{% assign icon_names = "build,data,cloud,close,caret-down-fill" | split: "," %}
+  <div class="compare">
+    <div>
+      <p class="impl-label">Plain HTML</p>
+      {% assign impl = "html" %}
+      <div class="icon-row">
+        {% for icon_name in icon_names %}
+          <div class="icon-specimen">
+            <span class="icon-tile">{% include "partials/components/icon" %}</span>
+            <span class="impl-label">{{ icon_name }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div>
+      <p class="impl-label">Lit web component</p>
+      {% assign impl = "lit" %}
+      <div class="icon-row">
+        {% for icon_name in icon_names %}
+          <div class="icon-specimen">
+            <span class="icon-tile">{% include "partials/components/icon" %}</span>
+            <span class="impl-label">{{ icon_name }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% assign impl = "html" %}{% assign icon_set = "ui" %}{% assign icon_name = "question-mark-circle" %}{% assign icon_size = "md" %}
+{% capture icon_html_code %}{% include "partials/components/icon" %}{% endcapture %}
+{% assign impl = "lit" %}
+{% capture icon_lit_code %}{% include "partials/components/icon" %}{% endcapture %}
+{% capture icon_jsx_code %}
+<Icon set="ui" icon="question-mark-circle" size="md" />
+{% endcapture %}
+{% assign html_code = icon_html_code %}{% assign lit_code = icon_lit_code %}{% assign jsx_code = icon_jsx_code %}
+{% include "partials/markup" %}

@@ -1,0 +1,50 @@
+{%- comment -%}
+  Tabs. Props: impl (html|lit), tabs_prefix (required for plain-HTML ids),
+  tabs_label, tabs_variant (boxed|boxed-secondary), tabs_labels (comma list),
+  tabs_panels (pipe list, optional), tabs_selected, tabs_disabled (comma list),
+  tabs_addable, tabs_more (Lit only).
+
+  Plain HTML matches src/components/html/tabs/tabs.ts: .tabs > .tablist + .tabpanel siblings.
+  The Lit branch leaves selection to felt-tabs (first enabled tab); it does not
+  support selecting a later tab from markup.
+{%- endcomment -%}
+{%- assign tabs_prefix_value = tabs_prefix | default: "tabs" -%}
+{%- assign tabs_label_value = tabs_label | default: "Tabs" -%}
+{%- assign tabs_variant_value = tabs_variant | default: "" -%}
+{%- assign tabs_labels_value = tabs_labels | default: "Overview,Activity,Settings" -%}
+{%- assign tabs_labels_list = tabs_labels_value | split: "," -%}
+{%- assign tabs_disabled_value = tabs_disabled | default: "" -%}
+{%- assign tabs_panels_value = tabs_panels | default: "" -%}
+{%- if tabs_panels_value != "" -%}{%- assign tabs_panels_list = tabs_panels_value | split: "|" -%}{%- endif -%}
+{%- assign tabs_selected_value = tabs_selected | default: "" -%}
+{%- if tabs_selected_value == "" -%}
+  {%- for tab in tabs_labels_list -%}
+    {%- unless tabs_disabled_value contains tab -%}
+      {%- assign tabs_selected_value = tab -%}
+      {%- break -%}
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- if impl == "lit" -%}
+<felt-tabs label="{{ tabs_label_value }}"{% if tabs_variant_value != "" %} variant="{{ tabs_variant_value }}"{% endif %}{% if tabs_addable %} addable{% endif %}{% if tabs_more %} more{% endif %}>
+  {%- for tab in tabs_labels_list -%}
+    {%- assign tabs_panel_text = tab | append: " panel." -%}
+    {%- if tabs_panels_value != "" -%}{%- assign tabs_panel_text = tabs_panels_list[forloop.index0] | default: tabs_panel_text -%}{%- endif -%}
+    <felt-tab text="{{ tab }}"{% if tabs_disabled_value contains tab %} disabled{% endif %}>{{ tabs_panel_text }}</felt-tab>
+  {%- endfor -%}
+</felt-tabs>
+{%- else -%}
+<div class="tabs"{% if tabs_variant_value != "" %} variant="{{ tabs_variant_value }}"{% endif %}>
+  <div class="tablist" role="tablist" aria-label="{{ tabs_label_value }}">
+    {%- for tab in tabs_labels_list -%}
+    <button class="tab" type="button" role="tab" id="{{ tabs_prefix_value }}-tab-{{ forloop.index }}" aria-controls="{{ tabs_prefix_value }}-panel-{{ forloop.index }}" aria-selected="{% if tab == tabs_selected_value %}true{% else %}false{% endif %}"{% if tabs_disabled_value contains tab %} aria-disabled="true"{% endif %} tabindex="{% if tab == tabs_selected_value %}0{% else %}-1{% endif %}"><span class="tab-label">{{ tab }}</span></button>
+    {%- endfor -%}
+  </div>
+  {%- for tab in tabs_labels_list -%}
+    {%- assign tabs_panel_text = tab | append: " panel." -%}
+    {%- if tabs_panels_value != "" -%}{%- assign tabs_panel_text = tabs_panels_list[forloop.index0] | default: tabs_panel_text -%}{%- endif -%}
+  <div class="tabpanel" role="tabpanel" id="{{ tabs_prefix_value }}-panel-{{ forloop.index }}" aria-labelledby="{{ tabs_prefix_value }}-tab-{{ forloop.index }}" tabindex="0"{% unless tab == tabs_selected_value %} hidden{% endunless %}><p>{{ tabs_panel_text }}</p></div>
+  {%- endfor -%}
+</div>
+{%- endif -%}

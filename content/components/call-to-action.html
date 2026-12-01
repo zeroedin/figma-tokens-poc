@@ -1,0 +1,69 @@
+---
+title: Call to action
+layout: default
+component_css: [call-to-action, icon]
+demo_css: [tabs]
+---
+
+<h1>Call to action</h1>
+<p>From the Call to action page (<code>3:143</code>). Four variants — Primary, Secondary, Tertiary, and Arrow — each with Default, Hover, Active, and Focus. It renders an anchor because a call to action navigates. Focus uses the shared focus-ring tokens; Secondary and Tertiary paint their strokes as inset rings so the box never shifts.</p>
+<p>The icon is attribute-driven: <code>icon="name"</code> and <code>icon-set="set"</code> render the shared <code>felt-icon</code> as fallback content in the <code>icon</code> slot. A light-DOM <code>&lt;felt-icon slot="icon"&gt;</code> overrides it for a custom icon, and <code>icon-position="start|end"</code> places it before or after the label.</p>
+<p>Arrow is an inline link, following the Red Hat link interaction pattern: no decoration at rest, and a dashed underline on hover, active, and focus. The underline's line, style, offset, thickness, and colour all come from tokens (<code>--felt-text-decoration-link-*</code>, <code>--felt-color-text-decoration-*</code>, <code>--felt-border-width-interactive-default</code>). Its icon gap widens from <code>space.fluid.sm</code> to <code>space.fluid.md</code> on those states, as drawn in Figma. Figma does not specify motion, so the gap and underline colour ease with the <code>--felt-motion-duration-md</code> and <code>--felt-motion-easing-default</code> tokens; transitions are removed under <code>prefers-reduced-motion: reduce</code>.</p>
+
+{% assign variants = "primary,secondary,tertiary,arrow" | split: "," %}
+{% for variant in variants %}
+<section class="stack">
+  <h2>{{ variant | capitalize }}</h2>
+  <div class="compare">
+    <div>
+      <p class="impl-label">Plain HTML</p>
+      {% assign impl = "html" %}{% assign cta_variant = variant %}{% assign cta_label = "Call to action" %}{% assign cta_href = "#" %}{% assign cta_icon = "question-mark-circle" %}
+      {% include "partials/components/call-to-action" %}
+    </div>
+    <div>
+      <p class="impl-label">Lit web component</p>
+      {% assign impl = "lit" %}{% include "partials/components/call-to-action" %}
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<section class="stack">
+  <h2>Icon position</h2>
+  <div class="compare">
+    <div>
+      <p class="impl-label">Plain HTML · start</p>
+      {% assign impl = "html" %}{% assign cta_variant = "secondary" %}{% assign cta_label = "Call to action" %}{% assign cta_href = "#" %}{% assign cta_icon = "question-mark-circle" %}{% assign cta_icon_set = "ui" %}{% assign cta_icon_position = "start" %}
+      {% include "partials/components/call-to-action" %}
+      <p class="impl-label">Plain HTML · end</p>
+      {% assign cta_icon_position = "end" %}
+      {% include "partials/components/call-to-action" %}
+    </div>
+    <div>
+      <p class="impl-label">Lit web component · start</p>
+      {% assign impl = "lit" %}{% assign cta_icon_position = "start" %}
+      {% include "partials/components/call-to-action" %}
+      <p class="impl-label">Lit web component · end</p>
+      {% assign cta_icon_position = "end" %}
+      {% include "partials/components/call-to-action" %}
+    </div>
+  </div>
+</section>
+
+{% assign impl = "html" %}{% assign cta_variant = "primary" %}{% assign cta_label = "Call to action" %}{% assign cta_href = "#" %}{% assign cta_icon = "question-mark-circle" %}{% assign cta_icon_set = "ui" %}{% assign cta_icon_position = "end" %}
+{% capture cta_html_code %}{% include "partials/components/call-to-action" %}{% endcapture %}
+{% assign impl = "lit" %}
+{% capture cta_lit_code %}{% include "partials/components/call-to-action" %}{% endcapture %}
+{% capture cta_jsx_code %}
+<CallToAction
+  href="#"
+  variant="primary"
+  icon="question-mark-circle"
+  iconSet="ui"
+  iconPosition="end"
+>
+  Call to action
+</CallToAction>
+{% endcapture %}
+{% assign html_code = cta_html_code %}{% assign lit_code = cta_lit_code %}{% assign jsx_code = cta_jsx_code %}
+{% include "partials/markup" %}

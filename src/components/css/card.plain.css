@@ -1,0 +1,30 @@
+/*
+ * Plain-HTML-only card rules. These selectors reach into the document
+ * structure that card.css styles; <felt-card> contains slots instead, so its
+ * shadow copy cannot match them. Linked only on pages that render the plain
+ * card; never inlined into a shadow root.
+ */
+@layer components.card {
+  .card > .card-header > :is(h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+    font-family: var(--felt-font-family-heading);
+    font-size: var(--felt-density-font-size-heading-sm, var(--felt-font-size-heading-sm));
+    font-weight: var(--felt-font-weight-heading-default);
+    line-height: var(--felt-font-line-height-heading);
+    color: var(--felt-color-text-primary);
+  }
+
+  .card > .card-body > *,
+  .card > .card-footer > * {
+    margin: 0;
+  }
+
+  .card-body :is(h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+    font-family: var(--felt-font-family-body);
+    font-size: var(--felt-density-font-size-body-md, var(--felt-font-size-body-md));
+    font-weight: var(--felt-font-weight-body-bold);
+    line-height: var(--felt-font-line-height-body);
+    color: var(--felt-color-text-primary);
+  }
+}

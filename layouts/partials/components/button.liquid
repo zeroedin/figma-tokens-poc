@@ -1,0 +1,40 @@
+{%- comment -%}
+  Button. Props: impl (html|lit), button_variant (primary|secondary|ghost|close),
+  button_label, button_disabled, button_icon, button_icon_size,
+  button_type, button_name, button_value, button_form, button_formaction,
+  button_formnovalidate, button_id, button_aria_label, button_aria_labelledby,
+  button_aria_describedby, button_aria_controls, button_aria_expanded,
+  button_aria_haspopup.
+
+  The close variant uses an icon and aria-label instead of visible text. Both
+  branches emit the same attributes on the native button / felt-button. Form
+  attributes and name/value are native only for the plain-HTML button; the Lit
+  button is a form-associated host that calls requestSubmit()/reset().
+{%- endcomment -%}
+{%- assign button_variant_value = button_variant | default: "primary" -%}
+{%- assign button_label_value = button_label | default: "Default" -%}
+{%- assign button_icon_size_value = button_icon_size | default: "sm" -%}
+{%- assign button_icon_value = button_icon | default: "" -%}
+{%- assign button_type_value = button_type | default: "button" -%}
+{%- assign button_aria_label_value = button_aria_label | default: "" -%}
+{%- if button_variant_value == "close" -%}
+  {%- if button_label == nil or button_label == "" -%}{%- assign button_label_value = "Close" -%}{%- endif -%}
+  {%- if button_icon_value == "" -%}{%- assign button_icon_value = "close" -%}{%- endif -%}
+  {%- if button_aria_label_value == "" -%}{%- assign button_aria_label_value = button_label_value -%}{%- endif -%}
+{%- endif -%}
+{%- capture button_attributes -%}type="{{ button_type_value }}"{% if button_id %} id="{{ button_id }}"{% endif %}{% if button_name %} name="{{ button_name }}"{% endif %}{% if button_value %} value="{{ button_value }}"{% endif %}{% if button_form %} form="{{ button_form }}"{% endif %}{% if button_formaction %} formaction="{{ button_formaction }}"{% endif %}{% if button_formnovalidate %} formnovalidate{% endif %}{% if button_aria_label_value != "" %} aria-label="{{ button_aria_label_value }}"{% endif %}{% if button_aria_labelledby %} aria-labelledby="{{ button_aria_labelledby }}"{% endif %}{% if button_aria_describedby %} aria-describedby="{{ button_aria_describedby }}"{% endif %}{% if button_aria_controls %} aria-controls="{{ button_aria_controls }}"{% endif %}{% if button_aria_expanded %} aria-expanded="{{ button_aria_expanded }}"{% endif %}{% if button_aria_haspopup %} aria-haspopup="{{ button_aria_haspopup }}"{% endif %}{% if button_disabled %} disabled{% endif %}{%- endcapture -%}
+{%- if impl == "lit" -%}
+<felt-button variant="{{ button_variant_value }}" {{ button_attributes }}>
+  {%- if button_icon_value != "" -%}
+    {%- assign icon_name = button_icon_value -%}{%- assign icon_size = button_icon_size_value -%}{%- include "partials/components/icon" -%}
+  {%- endif -%}
+  {%- unless button_variant_value == "close" -%}{{ button_label_value }}{%- endunless -%}
+</felt-button>
+{%- else -%}
+<button class="button{% if button_variant_value != "primary" %} button-{{ button_variant_value }}{% endif %}" {{ button_attributes }}>
+  {%- if button_icon_value != "" -%}
+    {%- assign icon_name = button_icon_value -%}{%- assign icon_size = button_icon_size_value -%}{%- include "partials/components/icon" -%}
+  {%- endif -%}
+  {%- unless button_variant_value == "close" -%}{{ button_label_value }}{%- endunless -%}
+</button>
+{%- endif -%}

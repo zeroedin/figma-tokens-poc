@@ -1,0 +1,22 @@
+{%- comment -%}
+  Card. Props: impl (html|lit), card_variant (default|secondary),
+  card_title, card_body, card_footer, card_heading_tag.
+{%- endcomment -%}
+{%- assign card_variant_value = card_variant | default: "default" -%}
+{%- assign card_title_value = card_title | default: "Heading, sm" -%}
+{%- assign card_body_value = card_body | default: "Body, md lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eleifend elit sed est egestas, a sollicitudin mauris tincidunt." -%}
+{%- assign card_footer_value = card_footer | default: "Footer" -%}
+{%- assign card_heading_tag_value = card_heading_tag | default: "h3" -%}
+{%- if impl == "lit" -%}
+<felt-card variant="{{ card_variant_value }}">
+  <{{ card_heading_tag_value }} slot="title">{{ card_title_value }}</{{ card_heading_tag_value }}>
+  <p slot="body">{{ card_body_value }}</p>
+  <p slot="footer">{{ card_footer_value }}</p>
+</felt-card>
+{%- else -%}
+<div class="card{% if card_variant_value == "secondary" %} card-secondary{% endif %}">
+  <div class="card-header"><{{ card_heading_tag_value }}>{{ card_title_value }}</{{ card_heading_tag_value }}></div>
+  <div class="card-body"><p>{{ card_body_value }}</p></div>
+  <div class="card-footer"><p>{{ card_footer_value }}</p></div>
+</div>
+{%- endif -%}

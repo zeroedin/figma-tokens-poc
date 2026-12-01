@@ -1,0 +1,90 @@
+/*
+ * Felt card — values verified against Figma:
+ *   Default   2655:311
+ *   Secondary 2655:460
+ *   Glass     2655:494 (the default card under data-felt-mode="glass")
+ *
+ * Shared structure for both renderings: linked as a document stylesheet for
+ * the plain-HTML markup, and inlined into <felt-card>'s shadow root. The card,
+ * its sections, and its variants are the repeated structures, so they carry
+ * classes. Plain-only rules live in card.plain.css; slotted-content rules live
+ * in card.host.css. Glass is a mode, not a variant; the mode layer supplies
+ * its public properties.
+ */
+
+@layer components.card {
+  .card {
+    --_card-padding: var(
+      --felt-card-padding,
+      var(--felt-density-space-fluid-lg, var(--felt-space-fluid-lg))
+    );
+    --_card-gap: var(
+      --felt-card-gap,
+      var(--felt-density-space-fluid-md, var(--felt-space-fluid-md))
+    );
+    --_card-radius: var(
+      --felt-card-radius,
+      var(--felt-density-border-radius-md, var(--felt-border-radius-md))
+    );
+    --_card-surface: var(
+      --felt-card-surface,
+      var(--felt-mode-color-surface-primary, var(--felt-color-surface-primary))
+    );
+    --_card-border-color: var(
+      --felt-card-border-color,
+      var(--felt-mode-color-border-default, var(--felt-color-border-default))
+    );
+    --_card-border-width: var(
+      --felt-card-border-width,
+      var(--felt-border-width-thin)
+    );
+    --_card-backdrop-filter: var(--felt-card-backdrop-filter, none);
+    --_card-box-shadow: var(--felt-card-box-shadow, none);
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    border: var(--_card-border-width) solid var(--_card-border-color);
+    border-radius: var(--_card-radius);
+    background: var(--_card-surface);
+    color: var(--felt-color-text-primary);
+    backdrop-filter: var(--_card-backdrop-filter);
+    -webkit-backdrop-filter: var(--_card-backdrop-filter);
+    box-shadow: var(--_card-box-shadow);
+
+    &.card-secondary {
+      --_card-surface: var(--felt-mode-color-surface-secondary, var(--felt-color-surface-secondary));
+      --_card-border-color: var(--felt-mode-color-border-default, var(--felt-color-border-default));
+    }
+
+    & > .card-header {
+      padding-block-start: var(--_card-padding);
+      padding-inline: var(--_card-padding);
+    }
+
+    & > .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--_card-gap);
+      padding: var(--_card-padding);
+      font-family: var(--felt-font-family-body);
+      font-size: var(--felt-density-font-size-body-md, var(--felt-font-size-body-md));
+      font-weight: var(--felt-font-weight-body-default);
+      line-height: var(--felt-font-line-height-body);
+      color: var(--felt-color-text-primary);
+    }
+
+    & > .card-footer {
+      display: flex;
+      align-items: center;
+      gap: var(--_card-gap);
+      padding-block-end: var(--_card-padding);
+      padding-inline: var(--_card-padding);
+      font-family: var(--felt-font-family-body);
+      font-size: var(--felt-density-font-size-body-md, var(--felt-font-size-body-md));
+      font-weight: var(--felt-font-weight-body-default);
+      line-height: var(--felt-font-line-height-body);
+      color: var(--felt-mode-color-text-secondary, var(--felt-color-text-secondary));
+    }
+  }
+}

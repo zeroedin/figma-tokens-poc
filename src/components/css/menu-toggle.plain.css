@@ -1,0 +1,12 @@
+/*
+ * Plain-HTML-only menu toggle rules. The Lit compound component has no
+ * .menu-toggle wrapper; its host box is the positioning container
+ * (menu-toggle.host.css). Linked only on pages that render the plain menu;
+ * never inlined into a shadow root.
+ */
+@layer components.menu-toggle {
+  .menu-toggle {
+    position: relative;
+    display: inline-flex;
+  }
+}

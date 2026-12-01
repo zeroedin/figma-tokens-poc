@@ -1,0 +1,16 @@
+/* Lit-only host rules. `:host` cannot match in document CSS, so this file is
+   imported by felt-tabs and is never linked on a page. */
+@layer components.tabs {
+  :host {
+    display: block;
+  }
+
+  /*
+   * The More type uses one overflow interface: no arrows and no pointer
+   * scrolling. The strip stays a scroll container so focus (menu selection or
+   * arrow-key roving) can still bring a tab into view.
+   */
+  :host([more]) .tablist {
+    overflow: hidden;
+  }
+}

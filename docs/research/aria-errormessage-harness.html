@@ -1,0 +1,134 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>aria-errormessage research</title>
+</head>
+<body>
+  <h1>aria-errormessage research</h1>
+
+  <!-- A: light-DOM native input, same tree, attribute -->
+  <input id="a1" aria-label="A1 input invalid true attr visible" aria-invalid="true" aria-errormessage="msg-a1">
+  <div id="msg-a1">A1 error visible</div>
+
+  <input id="a2" aria-label="A2 input invalid true attr hidden" aria-invalid="true" aria-errormessage="msg-a2">
+  <div id="msg-a2" hidden>A2 error hidden</div>
+
+  <input id="a3" aria-label="A3 input invalid false attr visible" aria-invalid="false" aria-errormessage="msg-a3">
+  <div id="msg-a3">A3 error visible</div>
+
+  <!-- A4: light-DOM native input, same tree, element-reflection property -->
+  <input id="a4" aria-label="A4 input invalid true property visible" aria-invalid="true">
+  <div id="msg-a4">A4 error visible</div>
+
+  <!-- B: Direction 1 shadow input, parent-document message -->
+  <x-shadow-input id="b1" label="B1 shadow input property visible" message="msg-b1" invalid="true"></x-shadow-input>
+  <div id="msg-b1">B1 error visible</div>
+
+  <x-shadow-input id="b2" label="B2 shadow input property hidden" message="msg-b2" invalid="true"></x-shadow-input>
+  <div id="msg-b2" hidden>B2 error hidden</div>
+
+  <!-- C: Direction 1 shadow button, parent-document message -->
+  <x-shadow-button id="c1" label="C1 shadow button property visible" message="msg-c1" invalid="true"></x-shadow-button>
+  <div id="msg-c1">C1 error visible</div>
+
+  <!-- D: Direction 2 host-as-button, same tree, attribute -->
+  <x-host-button id="d1" aria-label="D1 host button attr visible" aria-invalid="true" aria-errormessage="msg-d1">D1 host button</x-host-button>
+  <div id="msg-d1">D1 error visible</div>
+
+  <!-- E: same shadow root, attribute -->
+  <x-shadow-panel id="e1"></x-shadow-panel>
+
+  <!-- F: Direction 1 shadow button with the attribute only, cross-root -->
+  <x-shadow-button id="f1" label="F1 shadow button attr cross root" invalid="true" attribute-message="msg-f1"></x-shadow-button>
+  <div id="msg-f1">F1 error visible</div>
+
+  <script>
+    document.getElementById('a4').ariaErrormessageElements = [
+      document.getElementById('msg-a4'),
+    ];
+
+    class XShadowInput extends HTMLElement {
+      static observedAttributes = ['label', 'message', 'invalid'];
+
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' }).innerHTML = '<input>';
+      }
+
+      connectedCallback() {
+        this.update();
+      }
+
+      attributeChangedCallback() {
+        this.update();
+      }
+
+      update() {
+        const input = this.shadowRoot?.querySelector('input');
+        if (!input) return;
+        input.setAttribute('aria-label', this.getAttribute('label') || 'shadow input');
+        input.setAttribute('aria-invalid', this.getAttribute('invalid') || 'false');
+        const message = this.getAttribute('message');
+        const target = message ? document.getElementById(message) : null;
+        input.ariaErrormessageElements = target ? [target] : [];
+      }
+    }
+
+    customElements.define('x-shadow-input', XShadowInput);
+
+    class XShadowButton extends HTMLElement {
+      static observedAttributes = ['label', 'message', 'invalid', 'attribute-message'];
+
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' }).innerHTML = '<button></button>';
+      }
+
+      connectedCallback() {
+        this.update();
+      }
+
+      attributeChangedCallback() {
+        this.update();
+      }
+
+      update() {
+        const button = this.shadowRoot?.querySelector('button');
+        if (!button) return;
+        button.textContent = this.getAttribute('label') || 'shadow button';
+        button.setAttribute('aria-invalid', this.getAttribute('invalid') || 'false');
+        const message = this.getAttribute('message');
+        const target = message ? document.getElementById(message) : null;
+        button.ariaErrormessageElements = target ? [target] : [];
+
+        const attributeMessage = this.getAttribute('attribute-message');
+        if (attributeMessage) button.setAttribute('aria-errormessage', attributeMessage);
+      }
+    }
+
+    customElements.define('x-shadow-button', XShadowButton);
+
+    class XHostButton extends HTMLElement {
+      connectedCallback() {
+        if (!this.hasAttribute('role')) this.setAttribute('role', 'button');
+        if (!this.hasAttribute('tabindex')) this.tabIndex = 0;
+      }
+    }
+
+    customElements.define('x-host-button', XHostButton);
+
+    class XShadowPanel extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' }).innerHTML = `
+          <input aria-label="E1 shadow input attr same shadow" aria-invalid="true" aria-errormessage="msg-e1">
+          <div id="msg-e1">E1 error visible</div>
+        `;
+      }
+    }
+
+    customElements.define('x-shadow-panel', XShadowPanel);
+  </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+---
+title: Button
+layout: default
+component_css: [button, icon]
+demo_css: [tabs]
+scripts: [button-demo]
+---
+
+<h1>Button</h1>
+<p>All values come from the Button page (<code>0:1</code>). Hover, pressed, focus, and disabled map to <code>:hover</code>, <code>:active</code>, <code>:focus-visible</code>, and <code>:disabled</code>. Figma's <em>Active</em> and <em>Selected</em> variants are persistent toggle states and are not wired in this POC.</p>
+
+{% assign variants = "primary,secondary,ghost,close" | split: "," %}
+{% for variant in variants %}
+<section class="stack">
+  <h2>{{ variant | capitalize }}</h2>
+  <div class="compare">
+    <div>
+      <p class="impl-label">Plain HTML</p>
+      {% assign impl = "html" %}{% assign button_variant = variant %}{% assign button_disabled = false %}{% assign button_icon = "" %}{% assign button_icon_size = "sm" %}
+      {% if variant == "close" %}
+        {% assign button_label = "Close" %}{% assign button_icon = "close" %}{% include "partials/components/button" %}
+      {% else %}
+        {% assign button_label = "Default" %}{% include "partials/components/button" %}
+        {% assign button_label = "Disabled" %}{% assign button_disabled = true %}{% include "partials/components/button" %}
+      {% endif %}
+    </div>
+    <div>
+      <p class="impl-label">Lit web component</p>
+      {% assign impl = "lit" %}{% assign button_disabled = false %}{% assign button_icon = "" %}
+      {% if variant == "close" %}
+        {% assign button_label = "Close" %}{% assign button_icon = "close" %}{% include "partials/components/button" %}
+      {% else %}
+        {% assign button_label = "Default" %}{% include "partials/components/button" %}
+        {% assign button_label = "Disabled" %}{% assign button_disabled = true %}{% include "partials/components/button" %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<section class="stack">
+  <h2>With icons</h2>
+  <div class="compare">
+    <div>
+      <p class="impl-label">Plain HTML</p>
+      {% assign impl = "html" %}{% assign button_variant = "primary" %}{% assign button_label = "Default" %}{% assign button_disabled = false %}{% assign button_icon = "question-mark-circle" %}{% assign button_icon_size = "sm" %}
+      {% include "partials/components/button" %}
+    </div>
+    <div>
+      <p class="impl-label">Lit web component</p>
+      {% assign impl = "lit" %}{% include "partials/components/button" %}
+    </div>
+  </div>
+</section>
+
+<section class="stack">
+  <h2>ARIA relationships</h2>
+  <p>Attributes on the felt-button host are bridged to the real shadow button: state attributes are copied, and IDREFs become element references that resolve light-DOM targets. The plain-HTML button has the same attributes on the native element. <code>aria-expanded</code> is exposed across the shadow boundary. A cross-root <code>aria-controls</code> relation is not exposed in Chrome's accessibility tree: the element reference resolves in the DOM, but the controls relation is best-effort. Same-tree buttons and panels — the plain-HTML button, a Direction 2 host-as-button, or a panel inside the same shadow root — do expose it.</p>
+  <div class="compare">
+    <div>
+      <p class="impl-label">Plain HTML</p>
+      {% assign impl = "html" %}{% assign button_variant = "primary" %}{% assign button_label = "Toggle details" %}{% assign button_disabled = false %}{% assign button_icon = "" %}
+      {% assign button_id = "button-demo-toggle-html" %}{% assign button_aria_controls = "button-demo-region-html" %}{% assign button_aria_expanded = "false" %}{% assign button_aria_describedby = "button-demo-help-html" %}
+      {% include "partials/components/button" %}
+      <p id="button-demo-help-html" class="impl-label">Opens the details region below.</p>
+      <div id="button-demo-region-html" hidden>
+        <p>Details region controlled by the plain-HTML button.</p>
+      </div>
+    </div>
+    <div>
+      <p class="impl-label">Lit web component</p>
+      {% assign impl = "lit" %}
+      {% assign button_id = "button-demo-toggle-lit" %}{% assign button_aria_controls = "button-demo-region-lit" %}{% assign button_aria_expanded = "false" %}{% assign button_aria_describedby = "button-demo-help-lit" %}
+      {% include "partials/components/button" %}
+      <p id="button-demo-help-lit" class="impl-label">Opens the details region below.</p>
+      <div id="button-demo-region-lit" hidden>
+        <p>Details region controlled by the Lit button.</p>
+      </div>
+    </div>
+  </div>
+  {% assign button_id = "" %}{% assign button_aria_controls = "" %}{% assign button_aria_expanded = "" %}{% assign button_aria_describedby = "" %}
+</section>
+
+<section class="stack">
+  <h2>Form</h2>
+  <p>Plain HTML submit and reset stay native. The Lit button is a native button inside a shadow root, so it has no form owner; clicking it calls <code>internals.form.requestSubmit()</code> or <code>reset()</code> on its form-associated host. There is no light-DOM proxy, so <code>SubmitEvent.submitter</code> is <code>null</code>, the button's <code>name</code>/<code>value</code> are not included, and <code>formaction</code>/<code>formmethod</code>/<code>formenctype</code>/<code>formtarget</code>/<code>formnovalidate</code> are not honored. Implicit Enter does not activate the Lit button: native implicit submission clicks a form-owned native submit button, or submits directly only when the form has at most one blocking text field. A form-level key handler can approximate it.</p>
+  <form id="button-demo-form" class="stack-sm">
+    <label for="button-demo-name">Name</label>
+    <input id="button-demo-name" name="name" value="Ada" required>
+    <div class="compare">
+      <div>
+        <p class="impl-label">Plain HTML</p>
+        {% assign impl = "html" %}{% assign button_variant = "primary" %}{% assign button_label = "Save" %}{% assign button_disabled = false %}{% assign button_icon = "" %}
+        {% assign button_type = "submit" %}{% assign button_name = "intent" %}{% assign button_value = "save-html" %}
+        {% include "partials/components/button" %}
+        {% assign button_type = "reset" %}{% assign button_label = "Reset" %}{% assign button_name = "" %}{% assign button_value = "reset-html" %}
+        {% include "partials/components/button" %}
+      </div>
+      <div>
+        <p class="impl-label">Lit web component</p>
+        {% assign impl = "lit" %}{% assign button_type = "submit" %}{% assign button_label = "Save" %}{% assign button_name = "intent" %}{% assign button_value = "save-lit" %}
+        {% include "partials/components/button" %}
+        {% assign button_type = "reset" %}{% assign button_label = "Reset" %}{% assign button_name = "" %}{% assign button_value = "reset-lit" %}
+        {% include "partials/components/button" %}
+      </div>
+    </div>
+    <output id="button-demo-output">No submission yet.</output>
+  </form>
+  {% assign button_type = "button" %}{% assign button_name = "" %}{% assign button_value = "" %}{% assign button_aria_label = "" %}{% assign button_aria_labelledby = "" %}{% assign button_aria_haspopup = "" %}
+</section>
+
+{% assign impl = "html" %}{% assign button_variant = "primary" %}{% assign button_label = "Default" %}{% assign button_disabled = false %}{% assign button_icon = "" %}
+{% capture button_html_code %}{% include "partials/components/button" %}{% endcapture %}
+{% assign impl = "lit" %}
+{% capture button_lit_code %}{% include "partials/components/button" %}{% endcapture %}
+{% capture button_jsx_code %}
+<Button variant="primary">Default</Button>
+{% endcapture %}
+{% assign html_code = button_html_code %}{% assign lit_code = button_lit_code %}{% assign jsx_code = button_jsx_code %}
+{% include "partials/markup" %}

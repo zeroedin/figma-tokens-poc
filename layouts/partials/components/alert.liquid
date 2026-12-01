@@ -1,0 +1,29 @@
+{%- comment -%}
+  Alert. Props: impl (html|lit), alert_status, alert_heading, alert_body.
+  Defaults are the Figma info example.
+{%- endcomment -%}
+{%- assign alert_status_value = alert_status | default: "info" -%}
+{%- assign alert_heading_value = alert_heading | default: "Felt tokens MVP" -%}
+{%- assign alert_body_value = alert_body | default: "Hello world, this is an info alert." -%}
+{%- if impl == "lit" -%}
+<felt-alert status="{{ alert_status_value }}" title="{{ alert_heading_value }}">
+  <div slot="body">{{ alert_body_value }}</div>
+</felt-alert>
+{%- else -%}
+{%- assign alert_status_icon = "ui" | iconSvg: "question-mark-circle-fill" -%}
+{%- assign alert_close_icon = "ui" | iconSvg: "close" -%}
+<div class="alert{% if alert_status_value != "info" %} alert-{{ alert_status_value }}{% endif %}" role="note" aria-label="Alert">
+  <div class="alert-content">
+    <p class="alert-title">
+      <svg class="icon ui icon-sm" viewBox="{{ alert_status_icon.viewBox }}" aria-hidden="true">{{ alert_status_icon.content }}</svg>
+      {{ alert_heading_value }}
+    </p>
+    <p class="alert-body">{{ alert_body_value }}</p>
+  </div>
+  <div class="alert-close-position">
+    <button class="button button-close" type="button" aria-label="Dismiss">
+      <svg class="icon ui icon-xs" viewBox="{{ alert_close_icon.viewBox }}" aria-hidden="true">{{ alert_close_icon.content }}</svg>
+    </button>
+  </div>
+</div>
+{%- endif -%}

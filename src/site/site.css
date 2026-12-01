@@ -1,0 +1,405 @@
+/* Site chrome for the POC. Component styles live with their components. */
+
+@layer site {
+  html {
+    color-scheme: light;
+  }
+
+  html[data-scheme="dark"] {
+    color-scheme: dark;
+  }
+
+  html[data-scheme="light"] {
+    color-scheme: light;
+  }
+
+  .modes-stage[data-scheme="light"] {
+    color-scheme: light;
+  }
+
+  .modes-stage[data-scheme="dark"] {
+    color-scheme: dark;
+  }
+
+  .modes-stage[data-scheme="system"] {
+    color-scheme: light dark;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    /* MicroLighter's theme sets color-scheme: light dark on the theme scope;
+       keep the explicit scheme chosen on <html>. */
+    color-scheme: inherit;
+    background: var(--felt-color-surface-primary);
+    color: var(--felt-color-text-primary);
+    font-family: var(--felt-font-family-body);
+    font-size: var(--felt-font-size-body-md);
+    line-height: var(--felt-font-line-height-body);
+    /* The glass band below spans the viewport from inside the centred <main>. */
+    overflow-x: clip;
+  }
+
+  body > header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--felt-space-fluid-md);
+    padding-block: var(--felt-space-fluid-sm);
+    padding-inline: var(--felt-space-fluid-lg);
+    border-block-end: var(--felt-border-width-thin) solid var(--felt-color-border-default);
+    background: var(--felt-color-surface-secondary);
+
+    & > p {
+      font-family: var(--felt-font-family-heading);
+      font-size: var(--felt-font-size-heading-xs);
+      font-weight: var(--felt-font-weight-heading-bold);
+    }
+
+    & nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--felt-space-fluid-sm);
+
+      & a {
+        color: var(--felt-color-text-interactive-link-default);
+        text-decoration: none;
+
+        &:hover {
+          color: var(--felt-color-text-interactive-link-hover);
+        }
+
+        &:focus-visible {
+          outline: var(--felt-border-width-interactive-focus-ring) solid
+            var(--felt-color-border-focus-ring);
+          outline-offset: var(--felt-space-fluid-xxs);
+        }
+      }
+    }
+  }
+
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-block: var(--felt-space-fluid-xl);
+    padding-inline: var(--felt-space-fluid-lg);
+
+    & > * + * {
+      margin-block-start: var(--felt-space-fluid-lg);
+    }
+  }
+
+  h1 {
+    font-family: var(--felt-font-family-heading);
+    font-size: var(--felt-font-size-heading-xl);
+    font-weight: var(--felt-font-weight-heading-default);
+    line-height: var(--felt-font-line-height-heading);
+  }
+
+  h2 {
+    font-family: var(--felt-font-family-heading);
+    font-size: var(--felt-font-size-heading-lg);
+    font-weight: var(--felt-font-weight-heading-default);
+    line-height: var(--felt-font-line-height-heading);
+  }
+
+  h3 {
+    font-family: var(--felt-font-family-heading);
+    font-size: var(--felt-font-size-heading-md);
+    font-weight: var(--felt-font-weight-heading-default);
+    line-height: var(--felt-font-line-height-heading);
+  }
+
+  p {
+    max-width: 72ch;
+  }
+
+  /* Page layout helpers. Only patterns that repeat across pages. */
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--felt-space-fluid-lg);
+  }
+
+  .stack-sm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--felt-space-fluid-sm);
+  }
+
+  /*
+   * The card page's glass section. The background is PatternFly's Felt
+   * glass-mode image (patternfly.org/780496e1.svg), so it lives behind the
+   * section as a full-bleed pseudo-element rather than on the section box,
+   * which is constrained by <main>.
+   */
+  .glass-showcase {
+    position: relative;
+    isolation: isolate;
+    padding-block: var(--felt-space-fluid-lg);
+  }
+
+  .glass-showcase::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(50% - 50vw);
+    z-index: -1;
+    background-image: var(--glass-showcase-image, url("./glass-background.svg"));
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    pointer-events: none;
+  }
+
+  .cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--felt-space-fluid-sm);
+  }
+
+  .compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--felt-space-fluid-lg);
+
+    & > * {
+      min-width: 0;
+    }
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    gap: var(--felt-space-fluid-lg);
+  }
+
+  .card-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .impl-label {
+    margin-block-end: var(--felt-space-fluid-sm);
+    color: var(--felt-color-text-secondary);
+    font-family: var(--felt-font-family-code);
+    font-size: var(--felt-font-size-body-sm);
+  }
+
+  .code {
+    max-inline-size: 100%;
+    margin: 0;
+    padding: var(--felt-space-fluid-md);
+    border: var(--felt-border-width-thin) solid var(--felt-color-border-default);
+    border-radius: var(--felt-border-radius-sm);
+    background: var(--felt-color-surface-secondary);
+    color: var(--felt-color-text-primary);
+    font-family: var(--felt-font-family-code);
+    font-size: var(--felt-font-size-body-sm);
+    line-height: var(--felt-font-line-height-body);
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .code-file {
+    margin-block-end: var(--felt-space-fluid-xs);
+    color: var(--felt-color-text-secondary);
+    font-family: var(--felt-font-family-code);
+    font-size: var(--felt-font-size-body-sm);
+  }
+
+
+  .modes-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--felt-space-fluid-md);
+    margin-block-end: var(--felt-space-fluid-md);
+  }
+
+  .modes-toolbar .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--felt-space-fluid-xxs);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--felt-color-text-secondary);
+    font-family: var(--felt-font-family-body);
+    font-size: var(--felt-font-size-body-sm);
+  }
+
+  .modes-toolbar legend {
+    padding: 0;
+    color: var(--felt-color-text-secondary);
+    font-family: var(--felt-font-family-body);
+    font-size: var(--felt-font-size-body-sm);
+    line-height: var(--felt-font-line-height-body);
+  }
+
+  .modes-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--felt-space-fluid-sm);
+  }
+
+  .modes-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--felt-space-fluid-xxs);
+    color: var(--felt-color-text-primary);
+    font-family: var(--felt-font-family-body);
+    font-size: var(--felt-font-size-body-sm);
+    line-height: var(--felt-font-line-height-body);
+    cursor: pointer;
+  }
+
+  .control-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--felt-space-fluid-sm);
+    color: var(--felt-color-text-secondary);
+    font-family: var(--felt-font-family-body);
+    font-size: var(--felt-font-size-body-sm);
+  }
+
+  .segmented {
+    display: inline-flex;
+    overflow: clip;
+    border: var(--felt-border-width-interactive-default) solid
+      var(--felt-color-border-interactive-default);
+    border-radius: var(--felt-border-radius-interactive-control);
+    background: var(--felt-color-surface-primary);
+
+    & label {
+      position: relative;
+      display: inline-flex;
+    }
+
+    & input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    & span {
+      display: inline-flex;
+      align-items: center;
+      padding-inline: var(--felt-space-fluid-sm);
+      padding-block: var(--felt-space-fluid-xs);
+      color: var(--felt-color-text-interactive-default);
+      font-family: var(--felt-font-family-body);
+      font-size: var(--felt-font-size-body-sm);
+      line-height: var(--felt-font-line-height-body);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    & input:checked + span {
+      background: var(--felt-color-fill-interactive-selected);
+      color: var(--felt-color-text-on-interactive);
+    }
+
+    & input:focus-visible + span {
+      outline: var(--felt-border-width-interactive-focus-ring) solid
+        var(--felt-color-border-focus-ring);
+      outline-offset: calc(var(--felt-border-width-interactive-focus) * -1);
+    }
+  }
+
+  .icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--felt-space-fluid-sm);
+  }
+
+  .icon-tile-brand {
+    color: var(--felt-color-icon-brand);
+  }
+
+  .icon-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--felt-space-fluid-md);
+  }
+
+  .icon-specimen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--felt-space-fluid-xs);
+
+    & .impl-label {
+      margin-block-end: 0;
+    }
+  }
+
+  .modes-stage {
+    color: var(--felt-color-text-primary);
+  }
+
+  .modes-stage[data-felt-mode="glass"][data-resolved-scheme="dark"] {
+    --modes-glass-image: url("./dark-glass-background.svg");
+  }
+
+  .board {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    gap: var(--felt-density-space-fluid-lg, var(--felt-space-fluid-lg));
+    padding: var(--felt-density-space-fluid-xl, var(--felt-space-fluid-xl));
+    background-color: var(--felt-color-canvas-primary);
+    color: var(--felt-color-text-primary);
+  }
+
+  .modes-stage[data-felt-mode="glass"] .board::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--modes-glass-image, var(--glass-showcase-image, url("./glass-background.svg")));
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    pointer-events: none;
+  }
+
+  /* Page header is site chrome from the density board, not a component. */
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--felt-space-fluid-xs);
+    padding-block: var(--felt-space-fluid-md);
+
+    & h1 {
+      font-family: var(--felt-font-family-heading);
+      font-size: var(--felt-font-size-heading-xl);
+      font-weight: var(--felt-font-weight-heading-default);
+      line-height: var(--felt-font-line-height-heading);
+    }
+
+    & p {
+      max-width: 72ch;
+      color: var(--felt-color-text-secondary);
+      font-family: var(--felt-font-family-body);
+      font-size: var(--felt-font-size-body-md);
+      line-height: var(--felt-font-line-height-body);
+    }
+  }
+
+  .board-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--felt-space-fluid-xs);
+  }
+}

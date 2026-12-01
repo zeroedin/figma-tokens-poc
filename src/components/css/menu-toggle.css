@@ -1,0 +1,103 @@
+/*
+ * Menu toggle — Figma Menu / Menu Toggle page (4:153), Control variants:
+ * Default 2687:2140, Hover 2687:2137, Pressed 2687:2139,
+ * Selected 2687:2136, Disabled 2687:2138.
+ *
+ * Figma strokes are inside the frame (every state is 104×40), so the border is
+ * painted as an inset ring and the element border stays 0. This matches the
+ * stroke alignment and prevents hover/pressed from changing the box.
+ *
+ * Shared button rules for both renderings. The plain .menu-toggle wrapper
+ * lives in menu-toggle.plain.css; the Lit host box in menu-toggle.host.css.
+ */
+
+@layer components.menu-toggle {
+  .menu-toggle-button {
+    --_menu-toggle-fill: var(
+      --felt-menu-toggle-fill,
+      var(--felt-color-fill-interactive-control-default)
+    );
+    --_menu-toggle-text: var(--felt-menu-toggle-text, var(--felt-color-text-primary));
+    --_menu-toggle-ring-width: var(
+      --felt-menu-toggle-ring-width,
+      var(--felt-border-width-interactive-default)
+    );
+    --_menu-toggle-ring-color: var(
+      --felt-menu-toggle-ring-color,
+      var(--felt-color-border-interactive-control-default)
+    );
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--felt-space-gap-text-to-element);
+    padding-inline: var(
+      --felt-density-space-interactive-horizontal-control,
+      var(--felt-space-interactive-horizontal-control)
+    );
+    padding-block: var(
+      --felt-density-space-interactive-vertical,
+      var(--felt-space-interactive-vertical)
+    );
+    border: 0;
+    border-radius: var(
+      --felt-density-border-radius-interactive-control,
+      var(--felt-border-radius-interactive-control)
+    );
+    background: var(--_menu-toggle-fill);
+    color: var(--_menu-toggle-text);
+    font-family: var(--felt-font-family-body);
+    font-size: var(--felt-density-font-size-body-md, var(--felt-font-size-body-md));
+    font-weight: var(--felt-font-weight-body-default);
+    line-height: var(--felt-font-line-height-body);
+    white-space: nowrap;
+    cursor: pointer;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: var(--_menu-toggle-ring-width) solid var(--_menu-toggle-ring-color);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    &:hover:not(:disabled) {
+      --_menu-toggle-fill: var(--felt-color-fill-interactive-subtle-hover);
+      --_menu-toggle-ring-width: var(--felt-border-width-interactive-hover);
+      --_menu-toggle-ring-color: var(--felt-color-border-interactive-control-hover);
+    }
+
+    &:active:not(:disabled) {
+      --_menu-toggle-fill: var(--felt-color-fill-interactive-subtle-pressed);
+      --_menu-toggle-ring-width: var(--felt-border-width-interactive-pressed);
+      --_menu-toggle-ring-color: var(--felt-color-border-interactive-control-pressed);
+    }
+
+    &[aria-expanded="true"] {
+      --_menu-toggle-fill: var(--felt-color-fill-interactive-subtle-selected);
+      --_menu-toggle-ring-width: var(--felt-border-width-interactive-selected);
+      --_menu-toggle-ring-color: var(--felt-color-border-interactive-control-selected);
+    }
+
+    &:disabled {
+      --_menu-toggle-fill: var(--felt-color-fill-disabled);
+      --_menu-toggle-text: var(--felt-color-text-on-disabled);
+      --_menu-toggle-ring-width: var(--felt-border-width-interactive-default);
+      --_menu-toggle-ring-color: var(--felt-color-border-disabled);
+      font-size: var(--felt-font-size-body-sm);
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: var(--felt-border-width-interactive-focus-ring) solid
+        var(--felt-color-border-focus-ring);
+      outline-offset: var(--felt-space-fluid-xxs);
+    }
+  }
+
+  .menu-toggle-button-caret {
+    color: var(--felt-color-icon-primary);
+  }
+}

@@ -1,0 +1,50 @@
+{%- comment -%}
+  Menu toggle + menu. Props: impl (html|lit), menu_label, menu_panel_label,
+  menu_items (comma list), menu_disabled_items (comma list), menu_open,
+  menu_disabled, menu_show_panel.
+
+  HTML uses .menu-toggle so the panel has a positioned containing block and
+  menu.ts can pair the direct siblings. Lit uses a compound felt-menu-toggle:
+  the button and role="menu" panel share one shadow root, and the items are
+  light-DOM children slotted into that panel.
+{%- endcomment -%}
+{%- assign menu_label_value = menu_label | default: "Control" -%}
+{%- assign menu_panel_label_value = menu_panel_label | default: "Control menu" -%}
+{%- assign menu_items_value = menu_items | default: "Control,Option" -%}
+{%- assign menu_items_list = menu_items_value | split: "," -%}
+{%- assign menu_disabled_items_value = menu_disabled_items | default: "" -%}
+{%- assign menu_show_panel_value = true -%}
+{%- if menu_show_panel == false -%}{%- assign menu_show_panel_value = false -%}{%- endif -%}
+
+{%- capture menu_items_markup -%}
+  {%- for item in menu_items_list -%}
+    <li role="menuitem" tabindex="-1"{% if menu_disabled_items_value contains item %} aria-disabled="true"{% endif %}>{{ item }}</li>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- capture menu_items_lit_markup -%}
+  {%- for item in menu_items_list -%}
+    <felt-menu-item{% if menu_disabled_items_value contains item %} disabled{% endif %}>{{ item }}</felt-menu-item>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if impl == "lit" -%}
+<felt-menu-toggle label="{{ menu_label_value }}"{% if menu_show_panel_value %} panel-label="{{ menu_panel_label_value }}"{% endif %}{% if menu_open and menu_show_panel_value %} expanded{% endif %}{% if menu_disabled %} disabled{% endif %}{% unless menu_show_panel_value %} hide-panel{% endunless %}>
+  {%- if menu_show_panel_value -%}
+  {{ menu_items_lit_markup }}
+  {%- endif -%}
+</felt-menu-toggle>
+{%- else -%}
+{%- assign menu_caret_icon = "ui" | iconSvg: "caret-down-fill" -%}
+<div class="menu-toggle">
+  <button class="menu-toggle-button" type="button"{% if menu_show_panel_value %} aria-haspopup="menu" aria-expanded="{% if menu_open %}true{% else %}false{% endif %}"{% endif %}{% if menu_disabled %} disabled{% endif %}>
+    {{ menu_label_value }}
+    <svg class="icon ui icon-xs menu-toggle-button-caret" viewBox="{{ menu_caret_icon.viewBox }}" aria-hidden="true">{{ menu_caret_icon.content }}</svg>
+  </button>
+  {%- if menu_show_panel_value -%}
+  <ul class="menu" role="menu" aria-label="{{ menu_panel_label_value }}"{% unless menu_open %} hidden{% endunless %}>
+    {{ menu_items_markup }}
+  </ul>
+  {%- endif -%}
+</div>
+{%- endif -%}

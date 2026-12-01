@@ -1,0 +1,90 @@
+/*
+ * Inline alert — verified against Figma node 3547:275.
+ * The close button offset uses the 6px primitive (--felt-space-25); Figma has
+ * no semantic token for that inset. Flagged in docs/token-map.md.
+ */
+
+@layer components.alert {
+  .alert {
+    --_alert-padding: var(
+      --felt-alert-padding,
+      var(--felt-density-space-fluid-md, var(--felt-space-fluid-md))
+    );
+    --_alert-gap: var(
+      --felt-alert-gap,
+      var(--felt-density-space-fluid-md, var(--felt-space-fluid-md))
+    );
+    --_alert-radius: var(
+      --felt-alert-radius,
+      var(--felt-density-border-radius-md, var(--felt-border-radius-md))
+    );
+    --_alert-surface: var(--felt-alert-surface, var(--felt-color-surface-primary));
+    --_alert-border-width: var(
+      --felt-alert-border-width,
+      var(--felt-border-width-thick)
+    );
+    --_alert-border-color: var(
+      --felt-alert-border-color,
+      var(--felt-color-border-status-info-default)
+    );
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--_alert-gap);
+    padding: var(--_alert-padding);
+    border: var(--_alert-border-width) solid var(--_alert-border-color);
+    border-radius: var(--_alert-radius);
+    background: var(--_alert-surface);
+    color: var(--felt-color-text-primary);
+
+    &.alert-success {
+      --_alert-border-color: var(--felt-color-border-status-success-default);
+    }
+
+    &.alert-warning {
+      --_alert-border-color: var(--felt-color-border-status-warning-default);
+    }
+
+    &.alert-danger {
+      --_alert-border-color: var(--felt-color-border-status-danger-default);
+    }
+  }
+
+  .alert-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--felt-density-space-fluid-sm, var(--felt-space-fluid-sm));
+  }
+
+  .alert-title {
+    display: flex;
+    align-items: center;
+    gap: var(--felt-space-gap-text-to-element);
+    margin: 0;
+    font-family: var(--felt-font-family-body);
+    font-size: var(--felt-density-font-size-body-md, var(--felt-font-size-body-md));
+    font-weight: var(--felt-font-weight-body-medium);
+    line-height: var(--felt-font-line-height-body);
+  }
+
+  .alert-body {
+    margin: 0;
+    font-family: var(--felt-font-family-body);
+    font-size: var(--felt-density-font-size-body-md, var(--felt-font-size-body-md));
+    font-weight: var(--felt-font-weight-body-default);
+    line-height: var(--felt-font-line-height-body);
+  }
+
+  /*
+   * The close button is the shared button close variant in both renderings:
+   * the plain HTML uses .button.button-close and the Lit alert composes
+   * <felt-button variant="close">. Alert CSS only positions it.
+   */
+  .alert-close-position {
+    position: absolute;
+    inset-block-start: var(--felt-space-25);
+    inset-inline-end: var(--felt-space-25);
+    display: inline-flex;
+  }
+}

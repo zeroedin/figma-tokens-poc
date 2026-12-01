@@ -1,0 +1,135 @@
+---
+title: Tabs
+layout: default
+component_css: [tabs]
+scripts: [tabs]
+---
+
+<h1>Tabs</h1>
+<p>From the Tabs page (<code>4:154</code>), horizontal Default type: Default <code>3003:1130</code>, Hover <code>3003:1128</code>, Pressed <code>3003:1125</code>, Disabled <code>3003:1129</code>. The bottom stroke is painted with an inset shadow — 1px at rest, 3px on the selected tab — so selection never changes the strip height.</p>
+<p>Both renderings follow the <a href="https://www.w3.org/WAI/ARIA/apg/patterns/tabs/">APG Tabs pattern</a> with automatic activation: <code>role="tablist"</code>, <code>role="tab"</code> with <code>aria-selected</code> and <code>aria-controls</code>, and <code>role="tabpanel"</code> with <code>aria-labelledby</code> and <code>tabindex="0"</code>. Arrow keys rove and select, Home/End jump, and disabled tabs are skipped. Every IDREF joins two light-DOM elements, so nothing crosses a shadow boundary. The panel follows the tablist in the DOM, so Tab from the selected tab lands on the panel, as the APG expects; the add and More actions follow the panel.</p>
+<p>Overflow is not defined by the APG Tabs pattern, so it is an extension here. Horizontal scrolling with the arrow buttons is the default: it is the mechanism the W3C chose for the pattern (<a href="https://github.com/w3c/aria-practices/issues/2438">aria-practices#2438</a>), and it presents one interface. The strip does the scrolling in the browser: inline scroll snapping, <code>overscroll-behavior</code>, and a scroll container. Two pointer-only arrow buttons overlay the edges — labelled, not in the tab sequence, disabled at the ends, and scrolling by one page. Keyboard users rove the tabs, and a focused tab that is not fully visible is scrolled to the strip's padded edge so it sits clear of the arrows. That state, the focus scroll, and the page scroll are the only JavaScript; every visual value still comes from tokens.</p>
+
+<h2>Default</h2>
+<div class="compare">
+  <div>
+    <p class="impl-label">Plain HTML</p>
+    {% assign impl = "html" %}{% assign tabs_prefix = "html" %}{% assign tabs_label = "Project sections" %}{% assign tabs_variant = "" %}{% assign tabs_labels = "Overview,Activity,Settings,Archive" %}{% assign tabs_panels = "Overview panel. The selected tab is the only one in the tab sequence.|Activity panel.|Settings panel.|Archive panel." %}{% assign tabs_selected = "Overview" %}{% assign tabs_disabled = "Archive" %}{% assign tabs_addable = false %}{% assign tabs_more = false %}
+    {% include "partials/components/tabs" %}
+  </div>
+  <div>
+    <p class="impl-label">Lit web component</p>
+    {% assign impl = "lit" %}{% include "partials/components/tabs" %}
+  </div>
+</div>
+
+<h2>Label override</h2>
+<p>A child with <code>slot="text"</code> replaces the <code>text</code> attribute for the visible label and the accessible name.</p>
+<div class="compare">
+  <div>
+    <p class="impl-label">Plain HTML</p>
+    <div class="tabs">
+      <div class="tablist" role="tablist" aria-label="Label override">
+        <button class="tab" type="button" role="tab" id="html-tab-override" aria-controls="html-panel-override" aria-selected="true" tabindex="0"><span class="tab-label">Slotted label wins</span></button>
+        <button class="tab" type="button" role="tab" id="html-tab-plain" aria-controls="html-panel-plain" aria-selected="false" tabindex="-1"><span class="tab-label">Tab name</span></button>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="html-panel-override" aria-labelledby="html-tab-override" tabindex="0">
+        <p>The visible label comes from slotted content.</p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="html-panel-plain" aria-labelledby="html-tab-plain" tabindex="0" hidden>
+        <p>Fallback label.</p>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="impl-label">Lit web component</p>
+    <felt-tabs label="Label override">
+      <felt-tab text="Tab name">
+        <span slot="text">Slotted label wins</span>
+        The visible label comes from slotted content.
+      </felt-tab>
+      <felt-tab text="Tab name">Fallback label.</felt-tab>
+    </felt-tabs>
+  </div>
+</div>
+
+<h2>Boxed</h2>
+<p>Boxed default <code>3003:1119</code>, hover <code>3003:1127</code>, pressed <code>3003:1123</code>, disabled <code>3003:1124</code>. Unselected tabs sit on <code>surface.secondary</code>; the selected tab moves to <code>surface.primary</code> with a 3px top stroke.</p>
+<div class="compare">
+  <div>
+    <p class="impl-label">Plain HTML</p>
+    {% assign impl = "html" %}{% assign tabs_prefix = "boxed" %}{% assign tabs_label = "Boxed sections" %}{% assign tabs_variant = "boxed" %}{% assign tabs_labels = "Overview,Activity,Settings,Archive" %}{% assign tabs_panels = "Overview panel.|Activity panel.|Settings panel.|Archive panel." %}{% assign tabs_selected = "Overview" %}{% assign tabs_disabled = "Archive" %}{% assign tabs_addable = false %}{% assign tabs_more = false %}
+    {% include "partials/components/tabs" %}
+  </div>
+  <div>
+    <p class="impl-label">Lit web component</p>
+    {% assign impl = "lit" %}{% include "partials/components/tabs" %}
+  </div>
+</div>
+
+<h2>Boxed secondary</h2>
+<p>Boxed secondary default <code>3003:1118</code>, hover <code>3003:1117</code>, pressed <code>3003:1116</code>, disabled <code>3003:1115</code>. The strip stays transparent; the selected tab takes the <code>subtle.selected</code> fill with a 3px top stroke.</p>
+<div class="compare">
+  <div>
+    <p class="impl-label">Plain HTML</p>
+    {% assign impl = "html" %}{% assign tabs_prefix = "secondary" %}{% assign tabs_label = "Boxed secondary sections" %}{% assign tabs_variant = "boxed-secondary" %}{% assign tabs_labels = "Overview,Activity,Settings,Archive" %}{% assign tabs_panels = "Overview panel.|Activity panel.|Settings panel.|Archive panel." %}{% assign tabs_selected = "Overview" %}{% assign tabs_disabled = "Archive" %}{% assign tabs_addable = false %}{% assign tabs_more = false %}
+    {% include "partials/components/tabs" %}
+  </div>
+  <div>
+    <p class="impl-label">Lit web component</p>
+    {% assign impl = "lit" %}{% include "partials/components/tabs" %}
+  </div>
+</div>
+
+<h2>Dynamic add</h2>
+<p>The <code>addable</code> attribute renders the + control at the end of the strip. Activating it emits <code>add-tab</code>; the page appends a new <code>felt-tab</code>. This is separate from overflow: the + is an action, not a tab and not part of the More menu.</p>
+<p>🚩 <strong>Flagged:</strong> the + button comes after the tabpanel in the DOM, so the tab sequence is tab → panel → add, while grid placement puts it visually beside the tabs. This is a focus-order risk under WCAG 2.4.3 (and a meaningful-sequence risk under 1.3.2), not a categorical failure: WCAG permits DOM/visual order differences when meaning and operability are preserved. Here the action is visually grouped with the strip but reached only after the panel, so the risk grows with focusable panel content.</p>
+<div class="compare">
+  <div>
+    <p class="impl-label">Lit web component</p>
+    {% assign impl = "lit" %}{% assign tabs_prefix = "dynamic" %}{% assign tabs_label = "Dynamic add example" %}{% assign tabs_variant = "" %}{% assign tabs_labels = "Overview,Activity,Members,Billing,Integrations" %}{% assign tabs_panels = "Overview panel.|Activity panel.|Members panel.|Billing panel.|Integrations panel." %}{% assign tabs_selected = "Overview" %}{% assign tabs_disabled = "" %}{% assign tabs_addable = true %}{% assign tabs_more = false %}
+    {% include "partials/components/tabs" %}
+  </div>
+</div>
+
+<h2>More menu</h2>
+<p>🚩 <strong>Not recommended.</strong> This is the Figma Overflow type (<code>3007:2641</code>): tabs plus a More menu, with no scroll arrows. It is kept in the POC to document the design and its risks, not as a pattern to ship. The More button comes after the tabpanel in the DOM, so the tab sequence is tab → panel → More, while it is visually beside the tabs — the same 2.4.3 focus-order risk as the add control, not a categorical failure; the More menu itself stays adjacent to its trigger.</p>
+<p>Overflow is not defined by the APG Tabs pattern. The W3C's active issue (<a href="https://github.com/w3c/aria-practices/issues/2438">aria-practices#2438</a>) describes a menu of tabs as the most complex option for assistive technology: a menu button is not an allowed child of a <code>tablist</code>, and making a tab act as a menu button "violates the intent of the tab role and is confusing to AT users." It records real failures — overflow buttons announced as tabs, and menus that leave only the visible tabs announced — and chose horizontal scrolling as the preferred approach. If a single collapsed control is needed, collapse all tabs into one picker, as Spectrum does, rather than splitting them between a strip and a menu.</p>
+<p>The POC therefore treats the two as alternative overflow types, never combined: horizontal scrolling with the arrow buttons is the default, and <code>more</code> removes the arrows when it is used. Every tab stays in the <code>tablist</code>; the menu is a separate menu button, so the ARIA roles remain valid. The problem is the interaction model, not a conformance failure: two interfaces for the same selection, and an undefined pattern for assistive technology.</p>
+<p>Visually, hidden tabs exist only in the menu: the strip is clamped to a tab boundary, so no clipped tab shows, and the menu lists the tabs that are out of view. The control is responsive: when the container grows until every tab fits without it, the More button is removed, and it returns when the tabs no longer fit. Their tab elements stay in the <code>tablist</code>, though. A <code>tab</code> must be owned by a <code>tablist</code>, and moving those elements into the menu would drop them from the tab pattern and leave screen readers announcing only the visible tabs — the failure recorded in the W3C issue above. Keyboard roving therefore still visits every tab, and focusing a hidden tab brings it into view.</p>
+<div class="compare">
+  <div>
+    <p class="impl-label">Lit web component</p>
+    {% assign impl = "lit" %}{% assign tabs_prefix = "more" %}{% assign tabs_label = "More tabs example" %}{% assign tabs_variant = "" %}{% assign tabs_labels = "Overview,Activity,Members,Billing,Integrations,Notifications,Security,Danger zone" %}{% assign tabs_panels = "Overview panel.|Activity panel.|Members panel.|Billing panel.|Integrations panel.|Notifications panel.|Security panel.|Danger zone panel." %}{% assign tabs_selected = "Overview" %}{% assign tabs_disabled = "" %}{% assign tabs_addable = false %}{% assign tabs_more = true %}
+    {% include "partials/components/tabs" %}
+  </div>
+</div>
+
+<h2>Paginated overflow</h2>
+<p>Figma's Paginated type (<code>3007:2966</code>) is the default overflow treatment here and the one the W3C issue recommends. The strip scrolls inline with scroll snapping. The arrow buttons sit outside the scroller, overlaying its edges. They are pointer-only (<code>tabindex="-1"</code>) and disabled when the strip cannot scroll further. They are never rendered together with the More menu.</p>
+<div class="compare">
+  <div>
+    <p class="impl-label">Plain HTML</p>
+    {% assign impl = "html" %}{% assign tabs_prefix = "overflow" %}{% assign tabs_label = "Overflow example" %}{% assign tabs_variant = "" %}{% assign tabs_labels = "Overview,Activity,Members,Billing,Integrations,Notifications,Security,Danger zone" %}{% assign tabs_panels = "Overview panel.|Activity panel.|Members panel.|Billing panel.|Integrations panel.|Notifications panel.|Security panel.|Danger zone panel." %}{% assign tabs_selected = "Overview" %}{% assign tabs_disabled = "" %}{% assign tabs_addable = false %}{% assign tabs_more = false %}
+    {% include "partials/components/tabs" %}
+  </div>
+  <div>
+    <p class="impl-label">Lit web component</p>
+    {% assign impl = "lit" %}{% include "partials/components/tabs" %}
+  </div>
+</div>
+
+{% assign impl = "html" %}{% assign tabs_prefix = "markup-tabs" %}{% assign tabs_label = "Project sections" %}{% assign tabs_variant = "" %}{% assign tabs_labels = "Overview,Activity,Settings,Archive" %}{% assign tabs_panels = "Overview panel. The selected tab is the only one in the tab sequence.|Activity panel.|Settings panel.|Archive panel." %}{% assign tabs_selected = "Overview" %}{% assign tabs_disabled = "Archive" %}{% assign tabs_addable = false %}{% assign tabs_more = false %}
+{% capture tabs_html_code %}{% include "partials/components/tabs" %}{% endcapture %}
+{% assign impl = "lit" %}
+{% capture tabs_lit_code %}{% include "partials/components/tabs" %}{% endcapture %}
+{% capture tabs_jsx_code %}
+<Tabs label="Project sections">
+  <Tab text="Overview">Overview panel. The selected tab is the only one in the tab sequence.</Tab>
+  <Tab text="Activity">Activity panel.</Tab>
+  <Tab text="Settings">Settings panel.</Tab>
+  <Tab text="Archive" disabled>Archive panel.</Tab>
+</Tabs>
+{% endcapture %}
+{% assign html_code = tabs_html_code %}{% assign lit_code = tabs_lit_code %}{% assign jsx_code = tabs_jsx_code %}
+{% include "partials/markup" %}

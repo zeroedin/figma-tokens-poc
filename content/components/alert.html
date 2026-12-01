@@ -1,0 +1,76 @@
+---
+title: Alert
+layout: default
+component_css: [alert, button, icon]
+demo_css: [tabs]
+scripts: [alert]
+---
+
+<h1>Alert</h1>
+<p>Inline alert from Figma node 3547:275. Border, surface, spacing, and type are tokens; the close action reuses the button close variant in both renderings, and only its 6px inset is alert-specific because Figma has no semantic token for it.</p>
+
+<section class="stack">
+  <h2>Info</h2>
+  <div class="compare">
+    <div>
+      <p class="impl-label">Plain HTML</p>
+      {% assign impl = "html" %}{% assign alert_status = "info" %}{% assign alert_heading = "Felt tokens MVP" %}{% assign alert_body = "Hello world, this is an info alert." %}
+      {% include "partials/components/alert" %}
+    </div>
+    <div>
+      <p class="impl-label">Lit web component</p>
+      {% assign impl = "lit" %}{% include "partials/components/alert" %}
+    </div>
+  </div>
+</section>
+
+<section class="stack">
+  <h2>Status variants</h2>
+  <div class="compare">
+    <div class="stack-sm">
+      <p class="impl-label">Plain HTML</p>
+      {% assign impl = "html" %}
+      {% assign alert_status = "success" %}{% assign alert_heading = "Changes saved" %}{% assign alert_body = "Your token set was updated successfully." %}{% include "partials/components/alert" %}
+      {% assign alert_status = "warning" %}{% assign alert_heading = "Deprecated token in use" %}{% assign alert_body = "Three components still reference a token slated for removal." %}{% include "partials/components/alert" %}
+      {% assign alert_status = "danger" %}{% assign alert_heading = "Build failed" %}{% assign alert_body = "The token build did not produce dist/css/global.css." %}{% include "partials/components/alert" %}
+    </div>
+    <div class="stack-sm">
+      <p class="impl-label">Lit web component</p>
+      {% assign impl = "lit" %}
+      {% assign alert_status = "success" %}{% assign alert_heading = "Changes saved" %}{% assign alert_body = "Your token set was updated successfully." %}{% include "partials/components/alert" %}
+      {% assign alert_status = "warning" %}{% assign alert_heading = "Deprecated token in use" %}{% assign alert_body = "Three components still reference a token slated for removal." %}{% include "partials/components/alert" %}
+      {% assign alert_status = "danger" %}{% assign alert_heading = "Build failed" %}{% assign alert_body = "The token build did not produce dist/css/global.css." %}{% include "partials/components/alert" %}
+    </div>
+  </div>
+</section>
+
+<section class="stack">
+  <h2>Title override</h2>
+  <p>The <code>title</code> attribute is the default. A child with <code>slot="title"</code> overrides it when the title needs rich text.</p>
+  <div class="compare">
+    <div>
+      <p class="impl-label">Plain HTML</p>
+      {% assign impl = "html" %}{% assign alert_status = "info" %}
+      {% assign alert_heading = "<strong>Felt tokens MVP</strong> is ready" %}
+      {% assign alert_body = "Rich text in the title." %}
+      {% include "partials/components/alert" %}
+    </div>
+    <div>
+      <p class="impl-label">Lit web component</p>
+      <felt-alert status="info">
+        <span slot="title"><strong>Felt tokens MVP</strong> is ready</span>
+        <div slot="body">Rich text in the title.</div>
+      </felt-alert>
+    </div>
+  </div>
+</section>
+
+{% assign impl = "html" %}{% assign alert_status = "info" %}{% assign alert_heading = "Felt tokens MVP" %}{% assign alert_body = "Hello world, this is an info alert." %}
+{% capture alert_html_code %}{% include "partials/components/alert" %}{% endcapture %}
+{% assign impl = "lit" %}
+{% capture alert_lit_code %}{% include "partials/components/alert" %}{% endcapture %}
+{% capture alert_jsx_code %}
+<Alert status="info" title="Felt tokens MVP" body="Hello world, this is an info alert." />
+{% endcapture %}
+{% assign html_code = alert_html_code %}{% assign lit_code = alert_lit_code %}{% assign jsx_code = alert_jsx_code %}
+{% include "partials/markup" %}

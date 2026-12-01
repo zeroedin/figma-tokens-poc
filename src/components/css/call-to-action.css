@@ -1,0 +1,162 @@
+/*
+ * Call to action — Figma Call to action page (3:143):
+ * Primary 4:152 / hover 40:177 / active 2721:343,
+ * Secondary 2837:1637 / hover 2837:1641,
+ * Tertiary 2837:1657 / hover 2837:1661,
+ * Arrow 2837:1603 / hover 2837:1602.
+ *
+ * Strokes are painted as an inset ring so hover/active never change the box.
+ *
+ * The Arrow variant is an inline link, not a button. Figma draws no
+ * decoration at rest and a dashed underline on hover/active/focus, bound to
+ * text-decoration/link/{style,offset} and border/width/interactive/default.
+ */
+
+@layer components.call-to-action {
+  .cta {
+    --_cta-fill: var(--felt-cta-fill, transparent);
+    --_cta-text: var(--felt-cta-text, var(--felt-color-text-primary));
+    --_cta-ring-width: var(--felt-cta-ring-width, 0px);
+    --_cta-ring-color: var(--felt-cta-ring-color, transparent);
+    --_cta-gap: var(--felt-cta-gap, var(--felt-space-fluid-sm));
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--_cta-gap);
+    padding-inline: var(--felt-density-space-fluid-xl, var(--felt-space-fluid-xl));
+    padding-block: var(--felt-density-space-fluid-md, var(--felt-space-fluid-md));
+    border: 0;
+    border-radius: var(--felt-border-radius-interactive-action);
+    background: var(--_cta-fill);
+    color: var(--_cta-text);
+    font-family: var(--felt-font-family-body);
+    font-size: var(--felt-density-font-size-body-md, var(--felt-font-size-body-md));
+    font-weight: var(--felt-font-weight-body-medium);
+    line-height: var(--felt-font-line-height-body);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: var(--_cta-ring-width) solid var(--_cta-ring-color);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+
+    &:focus-visible {
+      outline: var(--felt-border-width-interactive-focus-ring) solid
+        var(--felt-color-border-focus-ring);
+      outline-offset: var(--felt-space-fluid-xxs);
+    }
+  }
+
+  .cta-primary {
+    --_cta-fill: var(--felt-color-fill-interactive-brand-default);
+    --_cta-text: var(--felt-color-text-on-brand);
+
+    &:hover,
+    &:active {
+      --_cta-fill: var(--felt-color-fill-interactive-brand-hover);
+    }
+
+    &:focus-visible {
+      --_cta-fill: var(--felt-color-fill-interactive-brand-focus);
+    }
+  }
+
+  .cta-secondary {
+    --_cta-text: var(--felt-color-text-primary);
+    --_cta-ring-width: var(--felt-border-width-thin);
+    --_cta-ring-color: var(--felt-color-border-interactive-brand-default);
+
+    &:hover {
+      --_cta-ring-width: var(--felt-border-width-thick);
+      --_cta-ring-color: var(--felt-color-border-interactive-brand-hover);
+    }
+
+    &:active {
+      --_cta-ring-width: var(--felt-border-width-thick);
+      --_cta-ring-color: var(--felt-color-border-interactive-brand-pressed);
+    }
+
+    &:focus-visible {
+      --_cta-ring-width: var(--felt-border-width-thick);
+      --_cta-ring-color: var(--felt-color-border-interactive-brand-focus);
+    }
+  }
+
+  .cta-tertiary {
+    --_cta-text: var(--felt-color-text-interactive-default);
+    --_cta-ring-width: var(--felt-border-width-thin);
+    --_cta-ring-color: var(--felt-color-border-interactive-subtle-default);
+
+    &:hover,
+    &:active {
+      --_cta-text: var(--felt-color-text-interactive-hover);
+      --_cta-ring-width: var(--felt-border-width-thick);
+    }
+
+    &:focus-visible {
+      --_cta-text: var(--felt-color-text-interactive-focus);
+      --_cta-ring-width: var(--felt-border-width-thick);
+    }
+  }
+
+  .cta-arrow {
+    --_cta-text: var(--felt-color-text-interactive-default);
+
+    padding: 0;
+    border-radius: 0;
+    transition:
+      gap var(--felt-motion-duration-md) var(--felt-motion-easing-default),
+      color var(--felt-motion-duration-md) var(--felt-motion-easing-default);
+
+    /*
+     * Figma draws no underline at rest, but the line is always present with a
+     * transparent colour so its colour can ease in on hover/focus.
+     */
+    & .cta-label {
+      text-decoration-line: var(--felt-text-decoration-link-line);
+      text-decoration-style: var(--felt-text-decoration-link-style);
+      text-decoration-color: transparent;
+      text-decoration-thickness: var(--felt-border-width-interactive-default);
+      text-underline-offset: var(--felt-text-decoration-link-offset);
+      transition: text-decoration-color
+        var(--felt-motion-duration-md) var(--felt-motion-easing-default);
+    }
+
+    &:hover,
+    &:active,
+    &:focus-visible {
+      --_cta-text: var(--felt-color-text-interactive-hover);
+      --_cta-gap: var(--felt-space-fluid-md);
+
+      & .cta-label {
+        text-decoration-color: var(--felt-color-text-decoration-hover);
+      }
+    }
+
+    &:focus-visible {
+      --_cta-text: var(--felt-color-text-interactive-focus);
+
+      border-radius: var(--felt-border-radius-xs);
+
+      & .cta-label {
+        text-decoration-color: var(--felt-color-text-decoration-focus);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      & .cta-label {
+        transition: none;
+      }
+    }
+  }
+}

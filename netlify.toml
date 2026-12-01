@@ -1,0 +1,20 @@
+# Netlify reads file-based config from netlify.toml only; there is no
+# netlify.yaml / netlify.yml. Publish the Alloy build output directory.
+
+[build]
+  # Alloy is a Go binary, not an npm dependency, so fetch the pinned Linux
+  # release first, then run the project build (tokens, CSS, icons, vendor,
+  # JS, then `alloy build` into _site/).
+  command = 'curl -fsSL https://github.com/zeroedin/alloy/releases/download/v0.8.0/alloy-linux-amd64.tar.gz | tar -xz -C /tmp alloy-linux-amd64 && chmod +x /tmp/alloy-linux-amd64 && mv /tmp/alloy-linux-amd64 /tmp/alloy && PATH="/tmp:$PATH" npm run build'
+  publish = "_site"
+
+[build.environment]
+  # engines: node >=24.9.0; the token build also expects Node 24.
+  NODE_VERSION = "24"
+
+  # package-lock.json resolves felt-design-tokens as git+ssh://git@github.com/.
+  # The build image has no GitHub SSH key, so rewrite SSH GitHub URLs to HTTPS
+  # (the dependency repo is public).
+  GIT_CONFIG_COUNT = "1"
+  GIT_CONFIG_KEY_0 = "url.https://github.com/.insteadOf"
+  GIT_CONFIG_VALUE_0 = "ssh://git@github.com/"

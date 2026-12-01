@@ -1,0 +1,14 @@
+/* Lit-only host rules. `:host` cannot match in document CSS, so this file is
+   imported by the element and is never linked on a page.
+
+   The host keeps a box (inline-flex) rather than display: contents: the
+   IntersectionObserver cannot observe an element without a box, so `loading`
+   would never start. */
+@layer components.icon {
+  :host {
+    display: inline-flex;
+    line-height: 0;
+    aspect-ratio: 1 / 1;
+    place-content: center;
+  }
+}

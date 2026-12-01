@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"{% if page.scheme %} data-scheme="{{ page.scheme }}"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} · Felt Tokens POC</title>
+  <meta name="description" content="Felt design token proof of concept: global vs component-level theming and density overrides.">
+
+  {% comment %} generated token planes {% endcomment %}
+  <link rel="stylesheet" href="/tokens/global.css">
+  {% if page.mode_plane == "namespaced" %}
+  <link rel="stylesheet" href="/tokens/modes/glass-namespaced.css">
+  <link rel="stylesheet" href="/tokens/modes/high-contrast-namespaced.css">
+  {% else %}
+  <link rel="stylesheet" href="/tokens/modes/glass.css">
+  <link rel="stylesheet" href="/tokens/modes/high-contrast.css">
+  {% endif %}
+  {% if page.density_plane == "standard" %}
+  <link rel="stylesheet" href="/tokens/density/compact.css">
+  <link rel="stylesheet" href="/tokens/density/spacious.css">
+  {% else %}
+  <link rel="stylesheet" href="/tokens/density/local.css">
+  {% endif %}
+  <link rel="stylesheet" href="/css/reset.css">
+  <link rel="stylesheet" href="/css/syntax.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/mode.css">
+  {% for name in page.component_css %}
+  <link rel="stylesheet" href="/css/components/{{ name }}.css">
+  {% endfor %}
+  {% for name in page.plain_css %}
+  <link rel="stylesheet" href="/css/components/{{ name }}.plain.css">
+  {% endfor %}
+  {% for name in page.demo_css %}
+  <link rel="stylesheet" href="/css/components/{{ name }}.css">
+  {% endfor %}
+
+  <script type="importmap">
+    {
+      "imports": {
+        "@felt/elements/": "/js/components/",
+        "@felt/styles/": "/css/modules/",
+        "@rhds/icons/": "/icons/rhds/",
+        "microlighter/": "https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/",
+        "lit": "/vendor/lit/index.js",
+        "lit/": "/vendor/lit/",
+        "lit-html": "/vendor/lit-html/lit-html.js",
+        "lit-html/": "/vendor/lit-html/",
+        "lit-element": "/vendor/lit-element/index.js",
+        "lit-element/": "/vendor/lit-element/",
+        "@lit/reactive-element": "/vendor/@lit/reactive-element/reactive-element.js",
+        "@lit/reactive-element/": "/vendor/@lit/reactive-element/",
+        "@lit-labs/ssr-dom-shim": "/vendor/@lit-labs/ssr-dom-shim/index.js"
+      }
+    }
+  </script>
+  <script type="module">
+    import '@felt/elements/index.js';
+    {% if page.scripts contains "alert" %}import '@felt/elements/html/alert/alert.js';{% endif %}
+    {% if page.scripts contains "button-demo" %}import '@felt/elements/html/button/button-demo.js';{% endif %}
+    {% if page.scripts contains "menu" %}import '@felt/elements/lib/menu.js';{% endif %}
+    {% if page.scripts contains "tabs" %}import '@felt/elements/html/tabs/tabs.js';{% endif %}
+  </script>
+  <script type="module">
+    import 'microlighter/micro-lighter-element.min.js';
+  </script>
+  {% if page.scripts contains "modes-demo" %}
+  <script type="module" src="/js/site/modes-demo.js"></script>
+  {% endif %}
+  {% if page.scripts contains "density-standard-demo" %}
+  <script type="module" src="/js/site/density-standard-demo.js"></script>
+  {% endif %}
+</head>
+<body data-syntax-theme="github">
+  {% include "partials/site-header" %}
+  <main>
+    {{ content }}
+  </main>
+</body>
+</html>

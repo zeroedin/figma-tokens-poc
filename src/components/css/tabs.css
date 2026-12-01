@@ -1,0 +1,311 @@
+/*
+ * Tabs — Figma Tabs page (4:154), horizontal Default type:
+ * Default 3003:1130, Hover 3003:1128, Pressed 3003:1125, Disabled 3003:1129.
+ *
+ * The 1px / 3px bottom stroke is an inset shadow, so selecting a tab never
+ * changes the strip height. Panels are not drawn in Figma; panel spacing uses
+ * the fluid scale.
+ *
+ * Overflow: the strip scrolls and snaps in CSS. The two arrow buttons live
+ * outside the scroller and overlay its edges; tabs-overflow.ts only keeps
+ * their disabled state in sync and scrolls by one page.
+ */
+
+@layer components.tabs {
+  .tab {
+    --_tab-label-fill: var(
+      --felt-tab-label-fill,
+      var(--felt-color-fill-interactive-subtle-default)
+    );
+  display: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--felt-space-fluid-xs);
+    padding: var(--felt-space-interactive-vertical)
+      var(--felt-space-interactive-horizontal-subtle);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: inset 0 calc(-1 * var(--felt-border-width-interactive-default)) 0
+      var(--felt-color-border-default);
+    color: var(--felt-color-text-secondary);
+    font-family: var(--felt-font-family-body);
+    font-size: var(--felt-font-size-body-sm);
+    font-weight: var(--felt-font-weight-body-default);
+    line-height: var(--felt-font-line-height-body);
+    white-space: nowrap;
+    cursor: pointer;
+    scroll-snap-align: start;
+
+    &:hover {
+      --_tab-label-fill: var(--felt-color-fill-interactive-subtle-hover);
+    }
+
+    &[aria-selected="true"] {
+      box-shadow: inset 0 calc(-1 * var(--felt-border-width-thicker)) 0
+        var(--felt-color-border-interactive-default);
+      color: var(--felt-color-text-primary);
+    }
+
+    &[aria-disabled="true"] {
+      color: var(--felt-color-text-disabled);
+      cursor: not-allowed;
+    }
+
+    &[variant="boxed"] {
+      background: var(--felt-color-surface-secondary);
+    }
+
+    &[variant="boxed"][aria-selected="true"] {
+      background: var(--felt-color-surface-primary);
+      box-shadow: inset 0 var(--felt-border-width-thicker) 0
+        var(--felt-color-border-interactive-default);
+    }
+
+    &[variant="boxed-secondary"][aria-selected="true"] {
+      background: var(--felt-color-fill-interactive-subtle-selected);
+      box-shadow: inset 0 var(--felt-border-width-thicker) 0
+        var(--felt-color-border-interactive-default);
+    }
+
+    &:focus-visible {
+      outline: var(--felt-border-width-interactive-focus-ring) solid
+        var(--felt-color-border-focus-ring);
+      outline-offset: var(--felt-space-fluid-xxs);
+      border-radius: var(--felt-border-radius-xs);
+    }
+  }
+
+  /* The Figma label pill: 4px/8px around the text, xs radius. */
+  .tab-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--felt-space-fluid-xs);
+    padding: var(--felt-space-fluid-xs)
+      var(--felt-space-interactive-horizontal-subtle);
+    border-radius: var(--felt-border-radius-xs);
+    background: var(--_tab-label-fill);
+  }
+
+  .tablist-wrap {
+    --tab-overflow-button-size: calc(
+      var(--felt-icon-size-lg) + 2 * var(--felt-space-interactive-horizontal-subtle)
+    );
+
+    position: relative;
+  }
+
+  /*
+   * With actions present, the first grid row is the strip and its actions
+   * (the strip's max-inline-size is clamped in JS so it can shrink and
+   * scroll), and the panels take a second row. The actions come after the
+   * panels in the DOM so the tab sequence is tabs -> panel -> actions, while
+   * grid placement puts them visually beside the strip. That DOM/visual order
+   * mismatch is intentional and documented.
+   */
+  .tabs:has(> .tab-actions) {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+  }
+
+  .tabs:has(> .tab-actions) > .tablist-wrap {
+    grid-column: 1;
+    grid-row: 1;
+    min-inline-size: 0;
+  }
+
+  .tabs:has(> .tab-actions) > .tab-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .tabs:has(> .tab-actions) > .tabpanels {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .tab-actions {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .tab-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--felt-space-fluid-xs);
+    padding-block: calc(
+      var(--felt-space-interactive-vertical) + var(--felt-space-fluid-xs)
+    );
+    padding-inline: calc(
+      2 * var(--felt-space-interactive-horizontal-subtle)
+    );
+    border: 0;
+    border-inline-start: var(--felt-border-width-thin) solid
+      var(--felt-color-border-default);
+    background: none;
+    box-shadow: inset 0 calc(-1 * var(--felt-border-width-interactive-default)) 0
+      var(--felt-color-border-default);
+    color: var(--felt-color-text-secondary);
+    font-family: var(--felt-font-family-body);
+    font-size: var(--felt-font-size-body-sm);
+    font-weight: var(--felt-font-weight-body-default);
+    line-height: var(--felt-font-line-height-body);
+    white-space: nowrap;
+    cursor: pointer;
+
+    & felt-icon {
+      color: inherit;
+    }
+
+    &.tab-add felt-icon,
+    &.tab-more-toggle felt-icon {
+      color: var(--felt-color-icon-primary);
+    }
+
+    &:focus-visible {
+      outline: var(--felt-border-width-interactive-focus-ring) solid
+        var(--felt-color-border-focus-ring);
+      outline-offset: calc(var(--felt-space-fluid-xxs) * -1);
+    }
+  }
+
+  .tab-more {
+    position: relative;
+    display: flex;
+  }
+
+  .tab-more-toggle {
+    block-size: 100%;
+  }
+
+  .tab-more-menu {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: var(--felt-space-fluid-xs);
+    min-inline-size: max-content;
+    padding: var(--felt-space-fluid-xs);
+    border-radius: var(--felt-border-radius-sm);
+    background: var(--felt-color-surface-floating);
+    box-shadow:
+      var(--felt-effect-size-50) var(--felt-effect-size-70)
+      calc(var(--felt-effect-blur-30) / 2) var(--felt-effect-size-60)
+      var(--felt-color-shadow-md);
+  }
+
+  .tab-more-menu[hidden] {
+    display: none;
+  }
+
+  .tab-more-item {
+    padding-inline: var(--felt-space-fluid-lg);
+    padding-block: var(--felt-space-fluid-sm);
+    border: 0;
+    border-radius: var(--felt-border-radius-xs);
+    background: var(--felt-color-fill-interactive-subtle-default);
+    color: var(--felt-color-text-primary);
+    font-family: var(--felt-font-family-body);
+    font-size: var(--felt-font-size-body-md);
+    font-weight: var(--felt-font-weight-body-default);
+    line-height: var(--felt-font-line-height-body);
+    text-align: start;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--felt-color-fill-interactive-subtle-hover);
+    }
+
+    &:focus-visible {
+      outline: var(--felt-border-width-interactive-focus-ring) solid
+        var(--felt-color-border-focus-ring);
+      outline-offset: calc(var(--felt-border-width-interactive-focus-ring) * -1);
+    }
+  }
+
+  .tablist {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline mandatory;
+  }
+
+  /*
+   * Paginated type only: the arrow buttons overlay the strip's edges, so pad
+   * the snapport by one button. A snapped or focused tab then lands beside the
+   * overlay instead of underneath it, and the position is a snap point, so the
+   * snap engine leaves it where focus scrolling put it.
+   */
+  .tablist-wrap:has(> .tab-overflow) .tablist {
+    scroll-padding-inline: var(--tab-overflow-button-size);
+  }
+
+  /* The strip's scrollbar is hidden only when the overflow buttons exist. */
+  .tablist-wrap .tablist {
+    scrollbar-width: none;
+  }
+
+  .tablist-wrap .tablist::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-overflow {
+    position: absolute;
+    inset-block: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    inline-size: var(--tab-overflow-button-size);
+    padding: 0;
+    border: 0;
+    border-block-end: var(--felt-border-width-interactive-default) solid
+      var(--felt-color-border-default);
+    background: var(--felt-color-surface-primary);
+    color: var(--felt-color-text-secondary);
+    font-family: var(--felt-font-family-body);
+    font-size: var(--felt-icon-size-lg);
+    line-height: normal;
+    cursor: pointer;
+
+    &:disabled {
+      visibility: hidden;
+    }
+
+    &:focus-visible {
+      outline: var(--felt-border-width-interactive-focus-ring) solid
+        var(--felt-color-border-focus-ring);
+      outline-offset: calc(var(--felt-space-fluid-xxs) * -1);
+    }
+  }
+
+  .tab-overflow-start {
+    inset-inline-start: 0;
+    border-inline-end: var(--felt-border-width-thin) solid
+      var(--felt-color-border-default);
+  }
+
+  .tab-overflow-end {
+    inset-inline-end: 0;
+    border-inline-start: var(--felt-border-width-thin) solid
+      var(--felt-color-border-default);
+  }
+
+  .tabpanel {
+    padding-block-start: var(--felt-space-fluid-md);
+
+    &:focus-visible {
+      outline: var(--felt-border-width-interactive-focus-ring) solid
+        var(--felt-color-border-focus-ring);
+      outline-offset: var(--felt-space-fluid-xxs);
+    }
+  }
+
+}

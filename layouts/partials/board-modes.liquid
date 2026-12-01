@@ -1,0 +1,42 @@
+{% assign impl = impl | default: "lit" %}
+<div class="modes-stage" data-modes-surface data-scheme="system">
+  <div class="board">
+    {% assign alert_status = "info" %}
+    {% assign alert_heading = "Felt tokens MVP" %}
+    {% assign alert_body = "Hello world, this is an info alert." %}
+    {% include "partials/components/alert" %}
+
+    <div class="board-heading">
+      <h1>Felt tokens MVP demo</h1>
+      <p>Demo showcasing compact, medium, and spacious densities across our MVP components.</p>
+    </div>
+
+    <div class="cluster">
+      {% assign menu_label = "Control" %}
+      {% assign menu_panel_label = "Control menu" %}
+      {% assign menu_items = "Control,Option" %}
+      {% assign menu_disabled_items = "" %}
+      {% assign menu_open = false %}
+      {% assign menu_disabled = false %}
+      {% assign menu_show_panel = true %}
+      {% include "partials/components/menu" %}
+
+      {% assign button_variant = "primary" %}
+      {% assign button_label = "Default" %}
+      {% assign button_disabled = false %}
+      {% assign button_icon = "" %}
+      {% include "partials/components/button" %}
+
+      {% assign button_variant = "secondary" %}
+      {% include "partials/components/button" %}
+    </div>
+
+    <div class="card-grid card-grid-4">
+      {% for i in (1..28) %}
+        {% assign card_variant = "default" %}
+        {% assign card_heading_tag = "h2" %}
+        {% include "partials/components/card" %}
+      {% endfor %}
+    </div>
+  </div>
+</div>

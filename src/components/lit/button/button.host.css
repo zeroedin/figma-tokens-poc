@@ -1,0 +1,7 @@
+/* Lit-only host rules. `:host` cannot match in document CSS, so this file is
+   imported by the element and is never linked on a page. */
+@layer components.button {
+  :host {
+    display: contents;
+  }
+}

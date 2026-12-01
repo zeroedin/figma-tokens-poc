@@ -1,0 +1,25 @@
+{%- comment -%}
+  Icon. Props: impl (html|lit), icon_set (ui|microns|standard|social),
+  icon_name, icon_size (2xs…9xl; defaults by set), icon_accessible_label.
+
+  Icons come from @rhds/icons. The Lit branch loads the official module; the
+  HTML branch inlines the same official SVG through the files plugin.
+{%- endcomment -%}
+{%- assign icon_set_value = icon_set | default: "ui" -%}
+{%- assign icon_name_value = icon_name | default: "question-mark-circle" -%}
+{%- assign icon_size_value = icon_size | default: "" -%}
+{%- assign icon_label_value = icon_accessible_label | default: "" -%}
+{%- if icon_size_value == "" -%}
+  {%- case icon_set_value -%}
+    {%- when "standard" -%}{%- assign icon_size_value = "4xl" -%}
+    {%- when "microns" -%}{%- assign icon_size_value = "xs" -%}
+    {%- when "social" -%}{%- assign icon_size_value = "2xl" -%}
+    {%- else -%}{%- assign icon_size_value = "md" -%}
+  {%- endcase -%}
+{%- endif -%}
+{%- if impl == "lit" -%}
+<felt-icon set="{{ icon_set_value }}" icon="{{ icon_name_value }}" size="{{ icon_size_value }}"{% if icon_label_value != "" %} accessible-label="{{ icon_label_value }}"{% endif %}></felt-icon>
+{%- else -%}
+{%- assign icon_svg = icon_set_value | iconSvg: icon_name_value -%}
+<svg class="icon {{ icon_set_value }} icon-{{ icon_size_value }}" viewBox="{{ icon_svg.viewBox }}"{% if icon_label_value != "" %} role="img" aria-label="{{ icon_label_value }}"{% else %} aria-hidden="true"{% endif %}>{{ icon_svg.content }}</svg>
+{%- endif -%}

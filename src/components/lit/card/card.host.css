@@ -1,0 +1,47 @@
+/* Lit-only host rules. `:host`, `slot`, and `::slotted()` cannot match in
+   document CSS, so this file is imported by the element and is never linked on
+   a page. */
+@layer components.card {
+  :host {
+    display: contents;
+  }
+
+  slot {
+    display: contents;
+  }
+
+  /*
+   * Slotted content lives in the light DOM, so shadow rules cannot reach it
+   * except through ::slotted(). Styling is keyed on the slot each child is
+   * assigned to, mirroring the plain-card rules in card.plain.css and the
+   * section layout in card.css.
+   */
+  ::slotted([slot="title"]) {
+    margin: 0 !important;
+    font-family: var(--felt-font-family-heading) !important;
+    font-size: var(--felt-density-font-size-heading-sm, var(--felt-font-size-heading-sm)) !important;
+    font-weight: var(--felt-font-weight-heading-default) !important;
+    line-height: var(--felt-font-line-height-heading) !important;
+    color: var(--felt-color-text-primary) !important;
+  }
+
+  ::slotted([slot="body"]),
+  ::slotted([slot="footer"]) {
+    margin: 0;
+    font-family: var(--felt-font-family-body);
+    font-size: var(--felt-density-font-size-body-md, var(--felt-font-size-body-md));
+    font-weight: var(--felt-font-weight-body-default);
+    line-height: var(--felt-font-line-height-body);
+  }
+
+  ::slotted([slot="body"]) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--felt-density-space-fluid-md, var(--felt-space-fluid-md));
+    color: var(--felt-color-text-primary);
+  }
+
+  ::slotted([slot="footer"]) {
+    color: var(--felt-mode-color-text-secondary, var(--felt-color-text-secondary));
+  }
+}
