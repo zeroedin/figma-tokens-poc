@@ -55,7 +55,7 @@ scripts: [button-demo]
 
 <section class="stack">
   <h2>ARIA relationships</h2>
-  <p>Attributes on the felt-button host are bridged to the real shadow button: state attributes are copied, and IDREFs become element references that resolve light-DOM targets. The plain-HTML button has the same attributes on the native element. <code>aria-expanded</code> is exposed across the shadow boundary. A cross-root <code>aria-controls</code> relation is not exposed in Chrome's accessibility tree: the element reference resolves in the DOM, but the controls relation is best-effort. Same-tree buttons and panels — the plain-HTML button, a Direction 2 host-as-button, or a panel inside the same shadow root — do expose it.</p>
+  <p>Attributes on the felt-button host are bridged to the real shadow button: state attributes are copied, and IDREFs become element references that resolve light-DOM targets. The plain-HTML button has the same attributes on the native element. <code>aria-expanded</code> is exposed across the shadow boundary. A cross-root <code>aria-controls</code> relation is not exposed in Chrome's accessibility tree: the element reference resolves in the DOM, but the controls relation is best-effort. The plain-HTML button exposes it when the target is in the same tree.</p>
   <div class="compare">
     <div>
       <p class="impl-label">Plain HTML</p>
