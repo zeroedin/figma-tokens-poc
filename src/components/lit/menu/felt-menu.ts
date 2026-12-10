@@ -1,6 +1,6 @@
-import { LitElement, html, unsafeCSS } from 'lit';
-import hostStyles from '@felt/styles/menu.host.js';
-import styles from '@felt/styles/menu.js';
+import { LitElement, html } from 'lit';
+import hostStyles from '@felt/styles/menu.host.css' with { type: 'css' };
+import styles from '@felt/styles/menu.css' with { type: 'css' };
 
 /**
  * Menu panel. Items are supplied as light-DOM children with
@@ -13,7 +13,7 @@ import styles from '@felt/styles/menu.js';
  * toggle button lives in another shadow root, and IDREFs do not cross roots.
  */
 export class FeltMenu extends LitElement {
-  static styles = [unsafeCSS(styles), unsafeCSS(hostStyles)];
+  static styles = [styles, hostStyles];
 
   static properties = {
     open: { type: Boolean },

@@ -1,6 +1,6 @@
-import { LitElement, html, unsafeCSS } from 'lit';
-import hostStyles from '@felt/styles/call-to-action.host.js';
-import styles from '@felt/styles/call-to-action.js';
+import { LitElement, html } from 'lit';
+import hostStyles from '@felt/styles/call-to-action.host.css' with { type: 'css' };
+import styles from '@felt/styles/call-to-action.css' with { type: 'css' };
 import '../icon/felt-icon.js';
 
 type CallToActionVariant = 'primary' | 'secondary' | 'tertiary' | 'arrow';
@@ -15,7 +15,7 @@ type IconPosition = 'start' | 'end';
  * `icon-position="start|end"` places the icon before or after the label.
  */
 export class FeltCallToAction extends LitElement {
-  static styles = [unsafeCSS(styles), unsafeCSS(hostStyles)];
+  static styles = [styles, hostStyles];
 
   static properties = {
     href: { type: String },

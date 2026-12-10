@@ -1,6 +1,6 @@
-import { LitElement, html, unsafeCSS } from 'lit';
-import hostStyles from '@felt/styles/alert.host.js';
-import styles from '@felt/styles/alert.js';
+import { LitElement, html } from 'lit';
+import hostStyles from '@felt/styles/alert.host.css' with { type: 'css' };
+import styles from '@felt/styles/alert.css' with { type: 'css' };
 import '../button/felt-button.js';
 import '../icon/felt-icon.js';
 
@@ -12,7 +12,7 @@ type AlertStatus = 'info' | 'success' | 'warning' | 'danger';
  * close button is internal to the shadow root.
  */
 export class FeltAlert extends LitElement {
-  static styles = [unsafeCSS(styles), unsafeCSS(hostStyles)];
+  static styles = [styles, hostStyles];
 
   static properties = {
     status: { type: String, reflect: true },

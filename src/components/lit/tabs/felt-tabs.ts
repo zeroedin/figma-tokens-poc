@@ -1,6 +1,6 @@
-import { LitElement, html, nothing, unsafeCSS } from 'lit';
-import hostStyles from '@felt/styles/tabs.host.js';
-import styles from '@felt/styles/tabs.js';
+import { LitElement, html, nothing } from 'lit';
+import hostStyles from '@felt/styles/tabs.host.css' with { type: 'css' };
+import styles from '@felt/styles/tabs.css' with { type: 'css' };
 import type { FeltTab } from './felt-tab.js';
 import { revealTab, scrollTabs, syncOverflow, wireOverflow } from '../../lib/tabs-overflow.js';
 import '../icon/felt-icon.js';
@@ -40,7 +40,7 @@ let uid = 0;
  * tablist.
  */
 export class FeltTabs extends LitElement {
-  static styles = [unsafeCSS(styles), unsafeCSS(hostStyles)];
+  static styles = [styles, hostStyles];
 
   static properties = {
     label: { type: String },

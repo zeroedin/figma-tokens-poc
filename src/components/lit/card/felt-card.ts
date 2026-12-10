@@ -1,6 +1,6 @@
-import { LitElement, html, unsafeCSS } from 'lit';
-import hostStyles from '@felt/styles/card.host.js';
-import styles from '@felt/styles/card.js';
+import { LitElement, html } from 'lit';
+import hostStyles from '@felt/styles/card.host.css' with { type: 'css' };
+import styles from '@felt/styles/card.css' with { type: 'css' };
 
 type CardVariant = 'default' | 'secondary';
 
@@ -11,7 +11,7 @@ type CardVariant = 'default' | 'secondary';
  * card.host.css styles the slotted content.
  */
 export class FeltCard extends LitElement {
-  static styles = [unsafeCSS(styles), unsafeCSS(hostStyles)];
+  static styles = [styles, hostStyles];
 
   static properties = {
     variant: { type: String, reflect: true },

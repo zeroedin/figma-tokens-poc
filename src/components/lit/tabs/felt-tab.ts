@@ -1,5 +1,5 @@
-import { LitElement, html, nothing, unsafeCSS } from 'lit';
-import styles from '@felt/styles/tabs.js';
+import { LitElement, html, nothing } from 'lit';
+import styles from '@felt/styles/tabs.css' with { type: 'css' };
 
 /**
  * A single tab. The host is the tab: felt-tabs gives it role="tab" and all
@@ -10,7 +10,7 @@ import styles from '@felt/styles/tabs.js';
  * `text` is the fallback label; a child with slot="text" overrides it.
  */
 export class FeltTab extends LitElement {
-  static styles = unsafeCSS(styles);
+  static styles = styles;
 
   static properties = {
     text: { type: String },
