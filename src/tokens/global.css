@@ -268,7 +268,7 @@
   }
 }
 
-@layer semantic.border-radius {
+@layer semantic.border {
   :root {
     --felt-border-radius-xs: var(--felt-border-radius-10);
     --felt-border-radius-sm: var(--felt-border-radius-20);
@@ -279,11 +279,6 @@
     --felt-border-radius-interactive-form-element: var(--felt-border-radius-20);
     --felt-border-radius-pill: var(--felt-border-radius-100);
     --felt-border-radius-sharp: var(--felt-border-radius-0);
-  }
-}
-
-@layer semantic.border-width {
-  :root {
     --felt-border-width-interactive-default: var(--felt-border-width-thin);
     --felt-border-width-interactive-hover: var(--felt-border-width-thick);
     --felt-border-width-interactive-focus-ring: var(--felt-border-width-thicker);
@@ -296,29 +291,19 @@
   }
 }
 
-@layer semantic.effect-blur {
+@layer semantic.effect {
   :root {
     --felt-effect-blur-glass: var(--felt-effect-blur-40);
   }
 }
 
-@layer semantic.font-family {
+@layer semantic.font {
   :root {
     --felt-font-family-body: var(--felt-font-family-20);
     --felt-font-family-code: var(--felt-font-family-30);
     --felt-font-family-heading: var(--felt-font-family-10);
-  }
-}
-
-@layer semantic.font-line-height {
-  :root {
     --felt-font-line-height-body: var(--felt-font-line-height-30);
     --felt-font-line-height-heading: var(--felt-font-line-height-20);
-  }
-}
-
-@layer semantic.font-size {
-  :root {
     --felt-font-size-body-sm: var(--felt-glyph-size-20);
     --felt-font-size-body-md: var(--felt-glyph-size-30);
     --felt-font-size-body-lg: var(--felt-glyph-size-40);
@@ -327,11 +312,6 @@
     --felt-font-size-heading-md: var(--felt-glyph-size-50);
     --felt-font-size-heading-lg: var(--felt-glyph-size-60);
     --felt-font-size-heading-xl: var(--felt-glyph-size-70);
-  }
-}
-
-@layer semantic.font-weight {
-  :root {
     --felt-font-weight-body-default: var(--felt-font-weight-10);
     --felt-font-weight-body-medium: var(--felt-font-weight-20);
     --felt-font-weight-body-bold: var(--felt-font-weight-30);
@@ -340,7 +320,7 @@
   }
 }
 
-@layer semantic.icon-size {
+@layer semantic.icon {
   :root {
     --felt-icon-size-2xs: var(--felt-glyph-size-5);
     --felt-icon-size-xs: var(--felt-glyph-size-10);
@@ -359,7 +339,7 @@
   }
 }
 
-@layer semantic.layout-z-index {
+@layer semantic.layout {
   :root {
     --felt-layout-z-index-sm: var(--felt-layout-z-index-10);
     --felt-layout-z-index-md: var(--felt-layout-z-index-20);
@@ -394,7 +374,7 @@
   }
 }
 
-@layer semantic.text-decoration-link {
+@layer semantic.text-decoration {
   :root {
     --felt-text-decoration-link-line: underline;
     --felt-text-decoration-link-offset: var(--felt-space-xs);
