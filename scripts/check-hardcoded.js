@@ -6,7 +6,10 @@ import { join, relative, resolve } from 'node:path';
 import postcss from 'postcss';
 
 const root = resolve(import.meta.dirname, '..');
-const sources = [join(root, 'src/components'), join(root, 'src/site')];
+const sources = [
+  { directory: join(root, 'src/components'), recursive: true },
+  { directory: join(root, 'static/css'), recursive: false },
+];
 
 // Properties whose values must be token-derived.
 const designProperties = new RegExp(
@@ -27,14 +30,17 @@ const colourLiteral = /#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(|\boklch\(|\blab\(/i;
 const lengthLiteral = /(?<![\w-])-?\d*\.?\d+(px|rem|em|pt|ch|ex|vh|vw|vmin|vmax)\b/i;
 
 const files = [];
-const collect = (directory) => {
+const collect = (directory, recursive) => {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name);
-    if (entry.isDirectory()) collect(path);
-    else if (entry.name.endsWith('.css')) files.push(path);
+    if (entry.isDirectory()) {
+      if (recursive) collect(path, true);
+    } else if (entry.name.endsWith('.css')) {
+      files.push(path);
+    }
   }
 };
-sources.forEach(collect);
+for (const source of sources) collect(source.directory, source.recursive);
 
 const problems = [];
 

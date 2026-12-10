@@ -1,10 +1,10 @@
 /**
- * Standard density demo controller: applies the non-namespaced density files
- * to the document root or to the demo surface.
+ * Density demo controller: applies the --felt-density-* plane to the document
+ * root or to the demo stage.
  *
- * The two targets resolve semantic aliases differently. At the root the alias
- * is on the same element as the density values, so it re-resolves. On a
- * subtree the alias inherits its root value and stays at Default.
+ * The plane is independent of the base tokens: root application reaches every
+ * opted-in component on the page; subtree application only reaches components
+ * inside the stage.
  */
 
 type Target = 'root' | 'subtree';

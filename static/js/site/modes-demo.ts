@@ -142,8 +142,8 @@ if (surface) {
     surface.dataset.scheme = state.scheme;
     surface.dataset.resolvedScheme = resolvedScheme(state.scheme);
 
-    if (state.density === 'default') delete surface.dataset.feltDensityScope;
-    else surface.dataset.feltDensityScope = state.density;
+    if (state.density === 'default') delete surface.dataset.feltDensity;
+    else surface.dataset.feltDensity = state.density;
 
     if (state.mode === 'standard') delete surface.dataset.feltMode;
     else surface.dataset.feltMode = state.mode;

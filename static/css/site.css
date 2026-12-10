@@ -46,9 +46,9 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--felt-space-fluid-md);
-    padding-block: var(--felt-space-fluid-sm);
-    padding-inline: var(--felt-space-fluid-lg);
+    gap: var(--felt-space-md);
+    padding-block: var(--felt-space-sm);
+    padding-inline: var(--felt-space-lg);
     border-block-end: var(--felt-border-width-thin) solid var(--felt-color-border-default);
     background: var(--felt-color-surface-secondary);
 
@@ -61,7 +61,7 @@
     & nav {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--felt-space-fluid-sm);
+      gap: var(--felt-space-sm);
 
       & a {
         color: var(--felt-color-text-interactive-link-default);
@@ -74,7 +74,7 @@
         &:focus-visible {
           outline: var(--felt-border-width-interactive-focus-ring) solid
             var(--felt-color-border-focus-ring);
-          outline-offset: var(--felt-space-fluid-xxs);
+          outline-offset: var(--felt-space-xxs);
         }
       }
     }
@@ -85,11 +85,11 @@
     width: 100%;
     max-width: 90rem;
     margin-inline: auto;
-    padding-block: var(--felt-space-fluid-xl);
-    padding-inline: var(--felt-space-fluid-lg);
+    padding-block: var(--felt-space-xl);
+    padding-inline: var(--felt-space-lg);
 
     & > * + * {
-      margin-block-start: var(--felt-space-fluid-lg);
+      margin-block-start: var(--felt-space-lg);
     }
   }
 
@@ -122,13 +122,13 @@
   .stack {
     display: flex;
     flex-direction: column;
-    gap: var(--felt-space-fluid-lg);
+    gap: var(--felt-space-lg);
   }
 
   .stack-sm {
     display: flex;
     flex-direction: column;
-    gap: var(--felt-space-fluid-sm);
+    gap: var(--felt-space-sm);
   }
 
   /*
@@ -140,7 +140,7 @@
   .glass-showcase {
     position: relative;
     isolation: isolate;
-    padding-block: var(--felt-space-fluid-lg);
+    padding-block: var(--felt-space-lg);
   }
 
   .glass-showcase::before {
@@ -149,7 +149,7 @@
     inset-block: 0;
     inset-inline: calc(50% - 50vw);
     z-index: -1;
-    background-image: var(--glass-showcase-image, url("./glass-background.svg"));
+    background-image: var(--glass-showcase-image, url("../images/glass-background.svg"));
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -160,13 +160,13 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--felt-space-fluid-sm);
+    gap: var(--felt-space-sm);
   }
 
   .compare {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--felt-space-fluid-lg);
+    gap: var(--felt-space-lg);
 
     & > * {
       min-width: 0;
@@ -176,7 +176,7 @@
   .card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
-    gap: var(--felt-space-fluid-lg);
+    gap: var(--felt-space-lg);
   }
 
   .card-grid-4 {
@@ -184,7 +184,7 @@
   }
 
   .impl-label {
-    margin-block-end: var(--felt-space-fluid-sm);
+    margin-block-end: var(--felt-space-sm);
     color: var(--felt-color-text-secondary);
     font-family: var(--felt-font-family-code);
     font-size: var(--felt-font-size-body-sm);
@@ -193,7 +193,7 @@
   .code {
     max-inline-size: 100%;
     margin: 0;
-    padding: var(--felt-space-fluid-md);
+    padding: var(--felt-space-md);
     border: var(--felt-border-width-thin) solid var(--felt-color-border-default);
     border-radius: var(--felt-border-radius-sm);
     background: var(--felt-color-surface-secondary);
@@ -206,7 +206,7 @@
   }
 
   .code-file {
-    margin-block-end: var(--felt-space-fluid-xs);
+    margin-block-end: var(--felt-space-xs);
     color: var(--felt-color-text-secondary);
     font-family: var(--felt-font-family-code);
     font-size: var(--felt-font-size-body-sm);
@@ -217,14 +217,14 @@
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: var(--felt-space-fluid-md);
-    margin-block-end: var(--felt-space-fluid-md);
+    gap: var(--felt-space-md);
+    margin-block-end: var(--felt-space-md);
   }
 
   .modes-toolbar .control-group {
     display: flex;
     flex-direction: column;
-    gap: var(--felt-space-fluid-xxs);
+    gap: var(--felt-space-xxs);
     min-inline-size: 0;
     margin: 0;
     padding: 0;
@@ -246,13 +246,13 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--felt-space-fluid-sm);
+    gap: var(--felt-space-sm);
   }
 
   .modes-options label {
     display: inline-flex;
     align-items: center;
-    gap: var(--felt-space-fluid-xxs);
+    gap: var(--felt-space-xxs);
     color: var(--felt-color-text-primary);
     font-family: var(--felt-font-family-body);
     font-size: var(--felt-font-size-body-sm);
@@ -264,7 +264,7 @@
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--felt-space-fluid-sm);
+    gap: var(--felt-space-sm);
     color: var(--felt-color-text-secondary);
     font-family: var(--felt-font-family-body);
     font-size: var(--felt-font-size-body-sm);
@@ -292,8 +292,8 @@
     & span {
       display: inline-flex;
       align-items: center;
-      padding-inline: var(--felt-space-fluid-sm);
-      padding-block: var(--felt-space-fluid-xs);
+      padding-inline: var(--felt-space-sm);
+      padding-block: var(--felt-space-xs);
       color: var(--felt-color-text-interactive-default);
       font-family: var(--felt-font-family-body);
       font-size: var(--felt-font-size-body-sm);
@@ -310,7 +310,7 @@
     & input:focus-visible + span {
       outline: var(--felt-border-width-interactive-focus-ring) solid
         var(--felt-color-border-focus-ring);
-      outline-offset: calc(var(--felt-border-width-interactive-focus) * -1);
+      outline-offset: calc(var(--felt-border-width-thick) * -1);
     }
   }
 
@@ -318,7 +318,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: var(--felt-space-fluid-sm);
+    padding: var(--felt-space-sm);
   }
 
   .icon-tile-brand {
@@ -329,14 +329,14 @@
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: var(--felt-space-fluid-md);
+    gap: var(--felt-space-md);
   }
 
   .icon-specimen {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--felt-space-fluid-xs);
+    gap: var(--felt-space-xs);
 
     & .impl-label {
       margin-block-end: 0;
@@ -348,7 +348,7 @@
   }
 
   .modes-stage[data-felt-mode="glass"][data-resolved-scheme="dark"] {
-    --modes-glass-image: url("./dark-glass-background.svg");
+    --modes-glass-image: url("../images/dark-glass-background.svg");
   }
 
   .board {
@@ -356,8 +356,8 @@
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    gap: var(--felt-density-space-fluid-lg, var(--felt-space-fluid-lg));
-    padding: var(--felt-density-space-fluid-xl, var(--felt-space-fluid-xl));
+    gap: var(--felt-density-space-lg, var(--felt-space-lg));
+    padding: var(--felt-density-space-xl, var(--felt-space-xl));
     background-color: var(--felt-color-canvas-primary);
     color: var(--felt-color-text-primary);
   }
@@ -367,7 +367,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image: var(--modes-glass-image, var(--glass-showcase-image, url("./glass-background.svg")));
+    background-image: var(--modes-glass-image, var(--glass-showcase-image, url("../images/glass-background.svg")));
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -378,8 +378,8 @@
   .page-header {
     display: flex;
     flex-direction: column;
-    gap: var(--felt-space-fluid-xs);
-    padding-block: var(--felt-space-fluid-md);
+    gap: var(--felt-space-xs);
+    padding-block: var(--felt-space-md);
 
     & h1 {
       font-family: var(--felt-font-family-heading);
@@ -400,6 +400,6 @@
   .board-heading {
     display: flex;
     flex-direction: column;
-    gap: var(--felt-space-fluid-xs);
+    gap: var(--felt-space-xs);
   }
 }

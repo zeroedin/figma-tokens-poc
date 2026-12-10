@@ -1,4 +1,9 @@
 node_modules/
 _site/
 .alloy/
-static/*
+static/tokens/
+static/css/components/
+static/icons/
+static/vendor/
+static/js/components/
+static/js/site/*.js

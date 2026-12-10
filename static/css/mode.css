@@ -1,5 +1,5 @@
 /*
- * Mode layer: maps the mode planes onto component public properties.
+ * Mode layer: maps mode values onto component public properties.
  *
  * Components never test a mode. Each one exposes public entry points
  * (--felt-<component>-<property>) and this file supplies their values for a
@@ -9,14 +9,8 @@
 
 @layer mode.glass {
   [data-felt-mode="glass"] {
-    --felt-card-surface: var(
-      --felt-mode-color-surface-glass,
-      var(--felt-color-surface-glass)
-    );
-    --felt-card-border-color: var(
-      --felt-mode-color-surface-primary,
-      var(--felt-color-surface-primary)
-    );
+    --felt-card-surface: var(--felt-color-surface-glass);
+    --felt-card-border-color: var(--felt-color-surface-primary);
     --felt-card-backdrop-filter: blur(calc(var(--felt-effect-blur-glass) / 2));
     --felt-card-box-shadow:
       var(--felt-effect-size-50) var(--felt-effect-size-70)

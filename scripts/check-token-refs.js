@@ -16,6 +16,15 @@ const collectFiles = (directory, extensions, files = []) => {
   return files;
 };
 
+const collectFlat = (directory, extensions, files = []) => {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    if (entry.isFile() && extensions.some((extension) => entry.name.endsWith(extension))) {
+      files.push(join(directory, entry.name));
+    }
+  }
+  return files;
+};
+
 const tokenFiles = collectFiles(tokens, ['.css']);
 const defined = new Set();
 for (const file of tokenFiles) {
@@ -24,7 +33,11 @@ for (const file of tokenFiles) {
   }
 }
 
-const sourceFiles = collectFiles(join(root, 'src'), ['.css', '.ts']);
+const sourceFiles = [
+  ...collectFiles(join(root, 'src'), ['.css', '.ts']),
+  ...collectFlat(join(root, 'static/css'), ['.css']),
+  ...collectFiles(join(root, 'static/js/site'), ['.ts']),
+];
 
 // Component theming entry points: a private alias that reads a public hook as
 // its outer fallback (`--_card-padding: var(--felt-card-padding, …)`) declares
