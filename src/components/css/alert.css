@@ -8,11 +8,11 @@
   .alert {
     --_alert-padding: var(
       --felt-alert-padding,
-      var(--felt-density-space-fluid-md, var(--felt-space-fluid-md))
+      var(--felt-density-space-md, var(--felt-space-md))
     );
     --_alert-gap: var(
       --felt-alert-gap,
-      var(--felt-density-space-fluid-md, var(--felt-space-fluid-md))
+      var(--felt-density-space-md, var(--felt-space-md))
     );
     --_alert-radius: var(
       --felt-alert-radius,
@@ -54,7 +54,7 @@
   .alert-content {
     display: flex;
     flex-direction: column;
-    gap: var(--felt-density-space-fluid-sm, var(--felt-space-fluid-sm));
+    gap: var(--felt-density-space-sm, var(--felt-space-sm));
   }
 
   .alert-title {

@@ -1,0 +1,24 @@
+---
+title: Density demo
+layout: default
+component_css: [alert, button, card, icon, menu, menu-toggle]
+scripts: [menu, density-demo]
+---
+
+<p class="impl-label">Lit web components · density at the root or on a subtree</p>
+<p>Density is a single <code>--felt-density-*</code> plane applied with <code>data-felt-density</code>. The base <code>--felt-*</code> names stay invariant; components opt in with <code>var(--felt-density-x, var(--felt-x))</code>.</p>
+
+{% include "partials/density-controls" %}
+
+<p><strong>Root:</strong> the attribute is on <code>&lt;html&gt;</code>, so every opted-in component on the page changes, including the card outside the stage.</p>
+<p><strong>Subtree:</strong> the attribute is on the demo stage, so only components inside it change; the card outside the stage stays at Default.</p>
+
+<section class="stack">
+  <h2>Outside the stage</h2>
+  <div class="card-grid">
+    {% assign impl = "lit" %}{% assign card_title = "Outside the stage" %}{% include "partials/components/card" %}
+    {% assign card_title = "" %}
+  </div>
+</section>
+
+{% assign impl = "lit" %}{% include "partials/board-modes" %}

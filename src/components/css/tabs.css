@@ -21,7 +21,7 @@
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: var(--felt-space-fluid-xs);
+    gap: var(--felt-space-xs);
     padding: var(--felt-space-interactive-vertical)
       var(--felt-space-interactive-horizontal-subtle);
     border: 0;
@@ -72,7 +72,7 @@
     &:focus-visible {
       outline: var(--felt-border-width-interactive-focus-ring) solid
         var(--felt-color-border-focus-ring);
-      outline-offset: var(--felt-space-fluid-xxs);
+      outline-offset: var(--felt-space-xxs);
       border-radius: var(--felt-border-radius-xs);
     }
   }
@@ -82,8 +82,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--felt-space-fluid-xs);
-    padding: var(--felt-space-fluid-xs)
+    gap: var(--felt-space-xs);
+    padding: var(--felt-space-xs)
       var(--felt-space-interactive-horizontal-subtle);
     border-radius: var(--felt-border-radius-xs);
     background: var(--_tab-label-fill);
@@ -136,9 +136,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--felt-space-fluid-xs);
+    gap: var(--felt-space-xs);
     padding-block: calc(
-      var(--felt-space-interactive-vertical) + var(--felt-space-fluid-xs)
+      var(--felt-space-interactive-vertical) + var(--felt-space-xs)
     );
     padding-inline: calc(
       2 * var(--felt-space-interactive-horizontal-subtle)
@@ -169,7 +169,7 @@
     &:focus-visible {
       outline: var(--felt-border-width-interactive-focus-ring) solid
         var(--felt-color-border-focus-ring);
-      outline-offset: calc(var(--felt-space-fluid-xxs) * -1);
+      outline-offset: calc(var(--felt-space-xxs) * -1);
     }
   }
 
@@ -189,11 +189,11 @@
     z-index: 2;
     display: flex;
     flex-direction: column;
-    gap: var(--felt-space-fluid-xs);
+    gap: var(--felt-space-xs);
     min-inline-size: max-content;
-    padding: var(--felt-space-fluid-xs);
+    padding: var(--felt-space-xs);
     border-radius: var(--felt-border-radius-sm);
-    background: var(--felt-color-surface-floating);
+    background: var(--felt-color-surface-floating-primary);
     box-shadow:
       var(--felt-effect-size-50) var(--felt-effect-size-70)
       calc(var(--felt-effect-blur-30) / 2) var(--felt-effect-size-60)
@@ -205,8 +205,8 @@
   }
 
   .tab-more-item {
-    padding-inline: var(--felt-space-fluid-lg);
-    padding-block: var(--felt-space-fluid-sm);
+    padding-inline: var(--felt-space-lg);
+    padding-block: var(--felt-space-sm);
     border: 0;
     border-radius: var(--felt-border-radius-xs);
     background: var(--felt-color-fill-interactive-subtle-default);
@@ -282,7 +282,7 @@
     &:focus-visible {
       outline: var(--felt-border-width-interactive-focus-ring) solid
         var(--felt-color-border-focus-ring);
-      outline-offset: calc(var(--felt-space-fluid-xxs) * -1);
+      outline-offset: calc(var(--felt-space-xxs) * -1);
     }
   }
 
@@ -299,12 +299,12 @@
   }
 
   .tabpanel {
-    padding-block-start: var(--felt-space-fluid-md);
+    padding-block-start: var(--felt-space-md);
 
     &:focus-visible {
       outline: var(--felt-border-width-interactive-focus-ring) solid
         var(--felt-color-border-focus-ring);
-      outline-offset: var(--felt-space-fluid-xxs);
+      outline-offset: var(--felt-space-xxs);
     }
   }
 

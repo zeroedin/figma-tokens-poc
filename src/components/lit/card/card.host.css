@@ -37,11 +37,11 @@
   ::slotted([slot="body"]) {
     display: flex;
     flex-direction: column;
-    gap: var(--felt-density-space-fluid-md, var(--felt-space-fluid-md));
+    gap: var(--felt-density-space-md, var(--felt-space-md));
     color: var(--felt-color-text-primary);
   }
 
   ::slotted([slot="footer"]) {
-    color: var(--felt-mode-color-text-secondary, var(--felt-color-text-secondary));
+    color: var(--felt-color-text-secondary);
   }
 }

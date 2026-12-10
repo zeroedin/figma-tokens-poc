@@ -8,19 +8,10 @@
 
   {% comment %} generated token planes {% endcomment %}
   <link rel="stylesheet" href="/tokens/global.css">
-  {% if page.mode_plane == "namespaced" %}
-  <link rel="stylesheet" href="/tokens/modes/glass-namespaced.css">
-  <link rel="stylesheet" href="/tokens/modes/high-contrast-namespaced.css">
-  {% else %}
   <link rel="stylesheet" href="/tokens/modes/glass.css">
   <link rel="stylesheet" href="/tokens/modes/high-contrast.css">
-  {% endif %}
-  {% if page.density_plane == "standard" %}
   <link rel="stylesheet" href="/tokens/density/compact.css">
   <link rel="stylesheet" href="/tokens/density/spacious.css">
-  {% else %}
-  <link rel="stylesheet" href="/tokens/density/local.css">
-  {% endif %}
   <link rel="stylesheet" href="/css/reset.css">
   <link rel="stylesheet" href="/css/syntax.css">
   <link rel="stylesheet" href="/css/site.css">
@@ -39,7 +30,7 @@
     {
       "imports": {
         "@felt/elements/": "/js/components/",
-        "@felt/styles/": "/css/modules/",
+        "@felt/styles/": "/css/components/",
         "@rhds/icons/": "/icons/rhds/",
         "microlighter/": "https://cdn.jsdelivr.net/npm/microlighter@2.2.0/dist/",
         "lit": "/vendor/lit/index.js",
@@ -67,8 +58,8 @@
   {% if page.scripts contains "modes-demo" %}
   <script type="module" src="/js/site/modes-demo.js"></script>
   {% endif %}
-  {% if page.scripts contains "density-standard-demo" %}
-  <script type="module" src="/js/site/density-standard-demo.js"></script>
+  {% if page.scripts contains "density-demo" %}
+  <script type="module" src="/js/site/density-demo.js"></script>
   {% endif %}
 </head>
 <body data-syntax-theme="github">
