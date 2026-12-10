@@ -50,7 +50,7 @@ docs/token-map.md         Figma node → token → component map and known gaps
 
 - **Scheme** — `color-scheme` on `<html>`; `global.css` emits `light-dark()`.
 - **Mode** — `data-felt-mode="glass|high-contrast"` on `<html>` or a subtree. The mode files redefine the standard tokens on that element; components read inherited custom properties and never test a mode. `static/css/mode.css` adds the glass surface mapping and blur/shadow effects on the card's public properties.
-- **Density** — `data-felt-density="compact|spacious"` on the root or a subtree declares the `--felt-density-*` plane. The base names stay invariant, so a component opts in per use with `var(--felt-density-x, var(--felt-x))`. Default is no attribute. The base `--felt-space-*` scale is the invariant fallback; there is no separate fluid/fixed pair.
+- **Density** — `data-felt-density="compact|spacious"` on the root or a subtree declares the `--felt-density-*` surface API. Components use the density token where they adapt to a density scope and the base token as the fallback: `var(--felt-density-x, var(--felt-x))`. Default is no attribute.
 
 The token build emits complete Compact and Spacious density sets and resolves alias-derived tokens to the density-prefixed plane. The token CSS is vendored under `src/tokens` and copied to `static/tokens` by `npm run tokens`.
 

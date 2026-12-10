@@ -23,19 +23,19 @@ layout: default
 </ul>
 
 <h2>Density</h2>
-<p>Density writes a parallel <code>--felt-density-*</code> set on <code>[data-felt-density]</code>. The base names stay invariant; a component or rule opts in with <code>var(--felt-density-x, var(--felt-x))</code>. Default is no attribute.</p>
+<p>Density tokens are a separate <code>--felt-density-*</code> surface API on <code>[data-felt-density]</code>. A component uses the density token where it adapts to a density scope and the base token as the fallback: <code>var(--felt-density-x, var(--felt-x))</code>. Default is no attribute.</p>
 <p>The same attribute works at the root or on a subtree. A custom property containing <code>var()</code> resolves where it is declared, then inherits as a value; a descendant cannot re-resolve it by changing the token it points at. The density files therefore redeclare aliases against density-prefixed targets.</p>
 <p>The sets are complete: tokens whose resolved value differs from Default are included, including alias-derived tokens. Compact <code>space.interactive.horizontal.action</code> resolves to 16px, not Default 24px; compact <code>space.interactive.vertical</code> resolves to 6px, not Default 8px; compact <code>text-decoration.link.offset</code> resolves to 3px, not Default 4px.</p>
 
 <h2>Naming</h2>
-<p>The base name is the invariant path and the <code>density-</code> twin is the responsive path. <code>density</code> is the only extra qualifier, and only on tokens that respond.</p>
+<p>The <code>density-</code> name marks the token that responds to a density scope; the base name is the fallback. <code>density</code> is the only extra qualifier.</p>
 
 <p class="code-file">density plane</p>
 <micro-lighter language="css" controls="copy">
-  <pre class="code"><code>--felt-space-lg: var(--felt-space-50);  /* 24px, invariant */
+  <pre class="code"><code>--felt-space-lg: var(--felt-space-50);  /* 24px, base */
 
 [data-felt-density="compact"] {
-  --felt-density-space-lg: var(--felt-space-40);  /* 16px, responsive */
+  --felt-density-space-lg: var(--felt-space-40);  /* 16px, density scope */
 }
 
 .card { padding: var(--felt-density-space-lg, var(--felt-space-lg)); }

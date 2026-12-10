@@ -123,7 +123,7 @@ Focus rings across alert, menu, call to action, and site controls use the same `
 | compact | complete `--felt-density-*` set |
 | spacious | complete `--felt-density-*` set |
 
-The complete sets are emitted by the design-tokens build and applied at the root or on a subtree. Alias-derived tokens such as `space-interactive-vertical` are included and resolved to the `--felt-density-*` plane. The base `--felt-space-*` scale is the invariant fallback and `--felt-density-space-*` is the responsive path; components opt in per use with `var(--felt-density-x, var(--felt-x))`.
+The complete sets are emitted by the design-tokens build and applied at the root or on a subtree. Alias-derived tokens such as `space-interactive-vertical` are included and resolved to the `--felt-density-*` plane. The base `--felt-space-*` scale is the fallback and `--felt-density-space-*` is the density-scope value; components use the density token where they adapt.
 
 ## Known gaps
 
