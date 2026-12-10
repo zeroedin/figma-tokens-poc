@@ -2,13 +2,13 @@
 
 Proof of concept for FELT-6331: are themable tokens global or component-level?
 
-Built with [Alloy](https://alloyssg.dev), the Lit web components, and the real token build from `project-felt/design-tokens`.
+Built with [Alloy](https://alloyssg.dev), the Lit web components, and the vendored token build from `project-felt/design-tokens`.
 
 ## Setup
 
 ```sh
 npm install
-nvm use 24.9.0       # the token repo pins this; build scripts use it when available
+nvm use 24.9.0       # project Node version
 npm run tokens       # copy the vendored token build into static/tokens
 npm run css          # copy component CSS into static/css/components
 npm run icons        # copy @rhds/icons modules into static/icons/rhds
@@ -21,7 +21,7 @@ npm run dev          # alloy dev + tsc/CSS watchers
 
 Production build: `npm run build` (tokens, CSS, JS, then `alloy build` into `_site/`).
 
-`tsc` emits one browser module per source file into `static/js`, and the page import map resolves `lit`, `@felt/styles/`, `@felt/elements/`, and `@rhds/icons/`. The Lit runtime is copied to `static/vendor` by `scripts/copy-lit.js`.
+`tsc` emits component modules into `static/js` and site controller modules beside their sources. The page import map resolves `lit`, `@felt/styles/` (served component CSS), `@felt/elements/`, and `@rhds/icons/`. The Lit runtime is copied to `static/vendor` by `scripts/copy-lit.js`.
 
 ```sh
 npm run typecheck    # tsc --noEmit
@@ -38,11 +38,12 @@ src/components/css/       shared component CSS (HTML + Lit) and plain-only compa
 src/components/html/      plain-HTML behavior (alert dismiss, tabs controller)
 src/components/lit/       Lit elements and their <name>.host.css files
 src/components/lib/       behavior shared by both renderings (menu, overflow)
-static/css/               authored site CSS and backgrounds; generated component CSS in subdirs
+static/css/               authored site CSS; generated component CSS in subdirs
+static/images/            authored site backgrounds
 static/js/site/           authored site controllers; .js emits beside each .ts
 content/                  Alloy pages (components, the modes board, the density demo, findings)
 layouts/                  default layout and shared partials
-static/                   served tree; generated assets (tokens, component JS, icons, vendor) are gitignored
+static/                   served tree; generated assets (tokens, component CSS/JS, icons, vendor) are gitignored
 docs/token-map.md         Figma node → token → component map and known gaps
 ```
 
@@ -72,4 +73,4 @@ State is read from the URL when any managed parameter is present, otherwise from
 
 ## Known gaps
 
-Documented in `docs/token-map.md` and on the findings page: per-size line-height ratios that Figma defines but the CSS export omits, a 6px inset with no semantic token, missing status text tokens for success/warning/info, and no mode effect tokens. The mode layer supplies the glass blur and shadow as public card properties until the token build emits mode effect values.
+Documented in `docs/token-map.md` and on the findings page: per-size line-height ratios that Figma defines but the CSS export omits, a 6px inset with no semantic token, missing status text tokens for success/warning/info, and no mode effect tokens. The mode layer supplies the glass blur and shadow as public card properties because the token build has no mode effect values.
