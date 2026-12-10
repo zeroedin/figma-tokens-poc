@@ -4,41 +4,37 @@ layout: default
 ---
 
 <h1>Findings</h1>
-<p>What building the POC showed about FELT-6331. Whether themable tokens should be global or component-level is still open; this page records what the build showed, not a decision.</p>
+<p>Current state of the token CSS the POC consumes. The build is vendored under <code>src/tokens</code> and copied to <code>static/tokens</code> by <code>npm run tokens</code>.</p>
 
-<h2>What the build showed</h2>
-
-<h3>1. Mode delivery</h3>
-<p>Applying <code>color-scheme</code> or <code>data-felt-mode</code> to an ancestor changes inherited custom properties below it, at the root or on a region; a region can keep its own when the page changes. Components read those properties rather than ancestor selectors, which works in both the plain-HTML and Lit shadow-DOM renderings.</p>
-<p>The current answer is external: <code>src/site/mode.css</code> sets the card's public properties for <code>[data-felt-mode="glass"]</code>: <code>--felt-card-surface</code>, <code>--felt-card-border-color</code>, <code>--felt-card-backdrop-filter</code>, and <code>--felt-card-box-shadow</code>. The card has no glass rules and no <code>[data-felt-mode]</code> selector; it reads <code>--felt-card-*</code> through <code>--_card-*</code>. That works in both renderings but only sets properties the component exposes, not declarations like <code>box-shadow</code>.</p>
-<p>High contrast needs no layer for its colours: components already read the colour chain, and the standard export writes the interactive border-width names they read. The namespaced export writes border widths as <code>--felt-mode-border-width-*</code>, which no component reads, so those changes do not apply. Glass needs the layer for its glass-specific surface token and for blur and shadow, which the glass export does not carry; the layer composes <code>effect.blur.glass</code> (16px), <code>effect.blur.30</code>, <code>effect.size.50|60|70</code>, and <code>color.shadow.md</code> onto the card's public properties.</p>
-<p>If the component owned those rules instead:</p>
+<h2>Files and layers</h2>
 <ul>
-  <li><strong>Signal.</strong> The component needs a trigger inside its shadow root: <code>:host([glass])</code> (a modifier on each instance) or <code>@container style(--felt-theme: glass)</code> (a value set once on an ancestor).</li>
-  <li><strong>Shared CSS.</strong> The shared component file is linked in light DOM and inlined in the shadow root. <code>:host</code> rules only work in the shadow root, so mode rules would split into the Lit-only host file or need a form that works in both. Shadow-only rules (<code>:host</code>, <code>slot</code>, <code>::slotted()</code>) live in the host file; selectors that only reach the plain markup live in a document-only <code>.plain.css</code>.</li>
-  <li><strong>Ownership.</strong> The rules move into every component stylesheet, so adding a mode touches every component that supports it.</li>
+  <li><code>global.css</code> — primitive and semantic tokens on <code>:root</code>; declares the token layer order <code>primitive, semantic, scheme, density, mode</code>.</li>
+  <li><code>modes/glass.css</code> — <code>[data-felt-mode="glass"]</code> in <code>@layer mode.glass</code>.</li>
+  <li><code>modes/high-contrast.css</code> — <code>[data-felt-mode="high-contrast"]</code> in <code>@layer mode.high-contrast</code>.</li>
+  <li><code>density/compact.css</code>, <code>density/spacious.css</code> — <code>[data-felt-density="compact|spacious"]</code> in <code>@layer density</code>.</li>
 </ul>
-<p>The trade-off is one central mapping (limited to exposed properties, dependent on each component's API) versus per-component encapsulation (arbitrary declarations and internal control, but a cross-cutting change across components).</p>
-<p>PatternFly's card is component-owned: <code>pf-m-glass</code> on the card, gated by <code>.pf-v6-theme-glass</code>; its <code>card.scss</code> modifier writes variables and real declarations, with glass tokens in <code>tokens-glass.scss</code>. Its theme selector still groups Glass under <strong>Contrast mode</strong> (code: <code>contrast-glass</code>). RHDS's <a href="https://ux.redhat.com/theming/">theming API</a> is external: a theme class on an element, section, or page sets exposed semantic tokens such as <code>--rh-color-interactive-primary-default</code>, so consumers can only change what each element exposes. The POC matches RHDS: ancestor half, no per-card modifier, effects in <code>mode.css</code>.</p>
-<p>The POC keeps <code>mode.css</code>; component-owned rules plus a container style query are the future direction, not implemented.</p>
+<p>Each plane ships one form: standard mode tokens and a single density plane.</p>
 
-<h3>2. Two ways to deliver density</h3>
-<p>Density is applied to a region; the POC supports one density per region.</p>
+<h2>Mode</h2>
+<p>Mode files write the standard token names on <code>[data-felt-mode]</code>. Components read inherited custom properties, so a mode applies at the root or on a subtree without component selectors. Default is no attribute.</p>
 <ul>
-  <li><strong>Base-token override.</strong> The vendored density files redefine the base <code>--felt-*</code> tokens on <code>[data-felt-density]</code>. At the root this works. On a subtree, every use of that token inside the scope changes, including uses that should stay at the default. A card cannot be compact while a table inside the same scope stays default, and one responsive use cannot be separated from another. A use that should not change needs a separate invariant name; <code>fluid</code>/<code>fixed</code> is that pair for space, but the other density-responsive categories have no fixed twin.</li>
-  <li><strong>Namespaced.</strong> Density writes a parallel <code>--felt-density-*</code> set on <code>[data-felt-density-scope]</code>. The base name stays invariant; a use opts in with <code>var(--felt-density-x, var(--felt-x))</code>. The POC uses this form for scoped density, so the choice to respond is made per use.</li>
+  <li><strong>Glass</strong> overrides the glass, primary, and secondary surface colours and the interactive control fills.</li>
+  <li><strong>High contrast</strong> overrides interactive border widths, border/canvas/fill colours (including the nonstatus palettes), and related icon colours.</li>
 </ul>
-<p>Both make density participation a per-use choice, but they invert the default: override makes the responsive value the default and needs an invariant name to opt out; namespaced makes the invariant value the default and needs the density name to opt in.</p>
-<p>Under the namespaced form, card, alert, button, call-to-action, and menu toggle read density names for spacing and font size; card, alert, button, and menu toggle also read density radius. Menu reads the base tokens, so its radius, spacing, and type stay constant inside a density region.</p>
 
-<h3>3. Fluid/fixed and density name the same distinction</h3>
-<p>Section 2's two implementations can be named cleanly on their own. Namespaced uses a density name for the responsive value and the base name for the fixed value. Base-token override uses fluid for the responsive value and fixed for the fixed value.</p>
+<h2>Density</h2>
+<p>Density writes a parallel <code>--felt-density-*</code> set on <code>[data-felt-density]</code>. The base names stay invariant; a component or rule opts in with <code>var(--felt-density-x, var(--felt-x))</code>. Default is no attribute.</p>
+<p>The same attribute works at the root or on a subtree. A custom property containing <code>var()</code> resolves where it is declared, then inherits as a value; a descendant cannot re-resolve it by changing the token it points at. The density files therefore redeclare aliases against density-prefixed targets.</p>
+<p>The sets are complete: tokens whose resolved value differs from Default are included, including alias-derived tokens. Compact <code>space.interactive.horizontal.action</code> resolves to 16px, not Default 24px; compact <code>space.interactive.vertical</code> resolves to 6px, not Default 8px; compact <code>text-decoration.link.offset</code> resolves to 3px, not Default 4px.</p>
 
-<p class="code-file">namespaced</p>
+<h2>Naming</h2>
+<p>The base name is the invariant path and the <code>density-</code> twin is the responsive path. <code>density</code> is the only extra qualifier, and only on tokens that respond.</p>
+
+<p class="code-file">density plane</p>
 <micro-lighter language="css" controls="copy">
-  <pre class="code"><code>--felt-space-lg: var(--felt-space-50);  /* 24px, fixed */
+  <pre class="code"><code>--felt-space-lg: var(--felt-space-50);  /* 24px, invariant */
 
-[data-felt-density-scope="compact"] {
+[data-felt-density="compact"] {
   --felt-density-space-lg: var(--felt-space-40);  /* 16px, responsive */
 }
 
@@ -46,62 +42,10 @@ layout: default
 .menu { padding: var(--felt-space-lg); }</code></pre>
 </micro-lighter>
 
-<p class="code-file">base-token override</p>
-<micro-lighter language="css" controls="copy">
-  <pre class="code"><code>--felt-space-fluid-lg: var(--felt-space-50);  /* 24px, responsive */
---felt-space-fixed-lg: var(--felt-space-50);   /* 24px, fixed */
-
-[data-felt-density="compact"] {
-  --felt-space-fluid-lg: var(--felt-space-40);  /* 16px, responsive */
-}
-
-.card { padding: var(--felt-space-fluid-lg); }
-.menu { padding: var(--felt-space-fixed-lg); }</code></pre>
-</micro-lighter>
-
-<p>Both naming schemes are exported intentionally so we can compare their usages. The POC's <code>--felt-density-space-fluid-lg</code> carries both <code>density</code> and <code>fluid</code> in one name.</p>
-<p>Under the namespaced model, the clean pair is <code>--felt-space-lg</code> (invariant) and <code>--felt-density-space-lg</code> (responsive). <code>density</code> is the only extra qualifier, and only on tokens that respond. <code>fluid</code> is redundant because <code>density</code> already means responsive, and <code>fixed</code> is redundant because the base name is the invariant path; both are source-scale names, not export names. The override model is the mirror: it keeps <code>fluid</code>/<code>fixed</code> and drops the density namespace. Shipping both is what creates the collision; the POC's mixed name is the comparison artifact, not a third option.</p>
-
-<h3>4. Namespaced density output must be complete and alias-resolved</h3>
-<p>A namespaced density set only needs tokens whose resolved value differs from Default. Alias-derived tokens count: their source alias can match Default while the value it resolves to does not. Such a token must be included and its alias pointed at the density-prefixed target; otherwise it falls back to Default silently.</p>
+<h2>Gaps in the current CSS</h2>
 <ul>
-  <li>Compact <code>space.interactive.horizontal.action</code> resolves to 16px, not Default 24px.</li>
-  <li>Compact <code>space.interactive.vertical</code> resolves to 6px, not Default 8px.</li>
-  <li>Compact <code>text-decoration.link.offset</code> resolves to 3px, not Default 4px.</li>
-</ul>
-<p>The current <code>design-tokens</code> build emits complete Compact and Spacious sets and rewrites aliases to the density-prefixed target, for example <code>--felt-density-space-interactive-horizontal-action: var(--felt-density-space-fluid-lg)</code>. <code>scripts/density-scope.js</code> mirrors those files under the POC's <code>data-felt-density-scope</code> selector. Default is not a namespaced state; it is the base tokens with no scope attribute. A custom property containing <code>var()</code> resolves where it is declared, then inherits as a value; a descendant cannot re-resolve it by changing the token it points at.</p>
-
-<h3>5. Component property mapping</h3>
-<p>Each component declares a small set of private properties at its root (<code>--_card-padding</code>, <code>--_card-gap</code>, <code>--_card-radius</code>, <code>--_button-fill</code>, …) whose values are token expressions. The underscore marks them as internal: structural rules and the state and variant rules only read or reassign these. That kept the structural CSS readable, made state and density composition explicit, and gave one place to change when a variant differs. No component re-declares a raw value.</p>
-<p>Every private alias opens a public theming point as its outer fallback: <code>--_card-padding: var(--felt-card-padding, var(--felt-density-space-fluid-lg, var(--felt-space-fluid-lg)))</code>. A consumer sets <code>--felt-card-padding</code>; the component keeps using only its private name. The order is consumer, then density, then base. Which entry points stay public is still to be decided — the mechanism is in place for all of them. The token checker derives the public names from this declaration pattern, so they are not mistaken for tokens.</p>
-
-<h3>6. Standard and namespaced exports</h3>
-<p>Mode and density both ship a standard and a namespaced export. The standard mode files write <code>--felt-color-*</code> directly on <code>[data-felt-mode]</code>; the namespaced files write the same values as <code>--felt-mode-color-*</code>. The mode layer consumes the namespaced names first and falls back to the standard tokens. The card page links the namespaced files through <code>mode_plane: namespaced</code>; the modes demo links the standard files, so both planes are exercised without loading both on one page.</p>
-<p>For density, the standard files redefine the base <code>--felt-*</code> tokens and are root-only: they do not redeclare the semantic aliases, so on a subtree those aliases keep their Default values (see section 4). The namespaced files write <code>--felt-density-*</code>, redeclare the aliases against density-prefixed targets, and are the form the POC uses for scoped density. The component and modes pages load only the namespaced files; a separate <a href="/prototypes/density-standard/">Standard density demo</a> exercises the standard files at the root and on a subtree.</p>
-
-<h2>HTML/Lit CSS parity checks</h2>
-<p>Every component page is compared by computed style between the plain-HTML and Lit renderings (text colour, type, box, spacing, borders). The current CSS has no known differences between the two renderings.</p>
-
-<h2>Interaction states</h2>
-<p>Figma defines a full state matrix on the Button page (<code>0:1</code>): Default, Hover, Focus, Active, Selected, Pressed, and Disabled for each of Primary, Secondary, Ghost, and Close. The POC wires Default, Hover, Pressed, Focus, and Disabled. <strong>Active</strong> and <strong>Selected</strong> are persistent toggle states rather than pointer states and are left out.</p>
-<p>Two states were initially inferred rather than read, and both were wrong: Secondary Pressed adds a subtle pressed fill that hover does not have, and Close uses icon tokens rather than text tokens. Both now match their Figma variants.</p>
-<p>Figma draws strokes inside the frame (Secondary Default and Hover are both 40px tall), so a CSS border-width change both reflowed the button and grew its silhouette. Secondary borders are painted as an inset <code>::after</code> ring instead: 1px at rest, 2px on hover and pressed, with the element border at 0. The box, text position, and outline are unchanged across states. Disabled states also differ per variant — secondary keeps a 1px disabled border on a transparent fill, ghost and close drop their fill, primary keeps the disabled fill.</p>
-<p>The menu toggle and the Secondary and Tertiary Call to Action variants use the same inset-ring technique. The Arrow CTA is an inline link: Figma draws no decoration at rest and a dashed underline on hover, active, and focus, with its style, offset, colour, and thickness all bound to tokens. The underline is applied to a label span with longhand properties so it covers the text and not the arrow. Figma defines no motion for these nodes; the arrow's gap widens from <code>space.fluid.sm</code> to <code>space.fluid.md</code> in those states, as drawn. The POC eases that gap and the underline colour with the <code>motion.duration.md</code> and <code>motion.easing.default</code> tokens and removes the transitions under <code>prefers-reduced-motion</code>.</p>
-<p>One Figma irregularity is reproduced as drawn: the disabled state uses <code>body/sm</code> while every other state uses <code>body/md</code>.</p>
-
-<h2>Token gaps found</h2>
-<ul>
-  <li><strong>Per-size line-height ratios.</strong> Figma binds a line height to each text style, but the CSS export only includes one ratio per category: <code>--felt-font-line-height-body</code> (1.5) and <code>--felt-font-line-height-heading</code> (1.3). Body sizes all match 1.5. Some headings do not. Default <code>heading/xl</code> is 32px with a 46.8px line height (ratio 1.4625), but the 1.3 token gives 41.6px. Compact <code>heading/sm</code> is 16px with an 18px line height (ratio 1.125), but the token gives 20.8px — the compact card title on this page is 2.8px taller than Figma. Compact <code>heading/md</code> and <code>heading/lg</code> are also off, as is spacious <code>heading/lg</code>.</li>
+  <li><strong>Per-size line-height ratios.</strong> Figma binds a line height to each text style, but the export includes one ratio per category: <code>--felt-font-line-height-body</code> (1.5) and <code>--felt-font-line-height-heading</code> (1.3). Default <code>heading/xl</code> is 32px with a 46.8px line height (ratio 1.4625), but the token gives 41.6px. Compact <code>heading/sm</code> is 16px with an 18px line height (ratio 1.125), but the token gives 20.8px — the POC's compact card title is 2.8px taller than Figma. Compact <code>heading/md</code> and <code>heading/lg</code> are also off, as is spacious <code>heading/lg</code>.</li>
   <li><strong>6px inset.</strong> The alert close button sits 6px from the corner in Figma with no semantic token for that inset. The POC uses the <code>--felt-space-25</code> primitive.</li>
   <li><strong>Status text tokens.</strong> Only <code>danger</code> exports a status text colour. Success, warning, and info have none, so alert text uses <code>color.text.primary</code>.</li>
-  <li><strong>Mode effects and mode aliases.</strong> The glass mode files carry colour only, so the glass blur and shadow have no mode token. The namespaced glass set also omits aliased tokens such as <code>border.glass</code>, which aliases <code>surface.primary</code>. That alias resolves at <code>:root</code> against the base token, so the mode layer reads <code>--felt-color-surface-primary</code> directly instead.</li>
+  <li><strong>Glass effects.</strong> The glass mode file carries colour and control-fill tokens only; blur and shadow have no mode tokens. The POC composes them in <code>static/css/mode.css</code>.</li>
 </ul>
-
-<h2>Recommendations for the token repo</h2>
-<ol>
-  <li>Document that the standard (non-namespaced) density export is root-only; or emit its alias-derived tokens (<code>--felt-space-interactive-*</code>, <code>--felt-text-decoration-link-offset</code>) if subtree use is wanted. The namespaced sets already include them.</li>
-  <li>Export per-size line-height ratios, or state which general token maps to which Figma size.</li>
-  <li>Add semantic tokens for the 6px inset and for success, warning, and info status text colours.</li>
-  <li>Emit mode effect tokens for glass blur and shadow, and include aliased tokens such as <code>border.glass</code> in the namespaced mode sets.</li>
-  <li>After choosing the delivery approach, align the public token names upstream: namespaced uses the base name plus a <code>density-</code> twin and drops <code>fluid</code>/<code>fixed</code>; override keeps <code>fluid</code>/<code>fixed</code> and drops the density namespace. Do not export both.</li>
-</ol>
