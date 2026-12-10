@@ -41,10 +41,7 @@
       var(--felt-space-interactive-vertical)
     );
     border: 0;
-    border-radius: var(
-      --felt-density-border-radius-interactive-control,
-      var(--felt-border-radius-interactive-control)
-    );
+    border-radius: var(--felt-border-radius-interactive-control);
     background: var(--_menu-toggle-fill);
     color: var(--_menu-toggle-text);
     font-family: var(--felt-font-family-body);
@@ -93,7 +90,7 @@
     &:focus-visible {
       outline: var(--felt-border-width-interactive-focus-ring) solid
         var(--felt-color-border-focus-ring);
-      outline-offset: var(--felt-space-fluid-xxs);
+      outline-offset: var(--felt-space-xxs);
     }
   }
 

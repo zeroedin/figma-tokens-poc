@@ -11,7 +11,7 @@
   .button {
     --_button-gap: var(
       --felt-button-gap,
-      var(--felt-density-space-fluid-xs, var(--felt-space-fluid-xs))
+      var(--felt-density-space-xs, var(--felt-space-xs))
     );
     --_button-padding-inline: var(
       --felt-button-padding-inline,
@@ -27,13 +27,7 @@
         var(--felt-space-interactive-vertical)
       )
     );
-    --_button-radius: var(
-      --felt-button-radius,
-      var(
-        --felt-density-border-radius-interactive-action,
-        var(--felt-border-radius-interactive-action)
-      )
-    );
+    --_button-radius: var(--felt-button-radius, var(--felt-border-radius-interactive-action));
     --_button-fill: var(--felt-button-fill, var(--felt-color-fill-interactive-default));
     --_button-text: var(--felt-button-text, var(--felt-color-text-on-interactive));
     --_button-border-width: var(--felt-button-border-width, 0);
@@ -91,7 +85,7 @@
 
       outline: var(--felt-border-width-interactive-focus-ring) solid
         var(--felt-color-border-focus-ring);
-      outline-offset: var(--felt-space-fluid-xxs);
+      outline-offset: var(--felt-space-xxs);
     }
 
     /* Primary disabled: Figma 2838:2536 — disabled fill, on-disabled text. */

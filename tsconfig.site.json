@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "static/js/site"
+  },
+  "include": ["static/js/site/**/*.ts"]
+}

@@ -1,8 +1,8 @@
-import { LitElement, html, isServer, unsafeCSS } from 'lit';
+import { LitElement, html, isServer } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import type { PropertyValues } from 'lit';
-import hostStyles from '@felt/styles/icon.host.js';
-import styles from '@felt/styles/icon.js';
+import hostStyles from '@felt/styles/icon.host.css' with { type: 'css' };
+import styles from '@felt/styles/icon.css' with { type: 'css' };
 
 type IconSetName = 'ui' | 'standard' | 'social' | 'microns';
 
@@ -102,7 +102,7 @@ export class IconResolveErrorEvent extends ErrorEventBase {
  * with that label. Must not be the sole interactive element.
  */
 export class FeltIcon extends LitElement {
-  static styles = [unsafeCSS(styles), unsafeCSS(hostStyles)];
+  static styles = [styles, hostStyles];
 
   static properties = {
     set: { type: String, reflect: true },

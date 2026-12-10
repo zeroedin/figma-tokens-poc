@@ -18,15 +18,15 @@
     --_cta-text: var(--felt-cta-text, var(--felt-color-text-primary));
     --_cta-ring-width: var(--felt-cta-ring-width, 0px);
     --_cta-ring-color: var(--felt-cta-ring-color, transparent);
-    --_cta-gap: var(--felt-cta-gap, var(--felt-space-fluid-sm));
+    --_cta-gap: var(--felt-cta-gap, var(--felt-space-sm));
 
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--_cta-gap);
-    padding-inline: var(--felt-density-space-fluid-xl, var(--felt-space-fluid-xl));
-    padding-block: var(--felt-density-space-fluid-md, var(--felt-space-fluid-md));
+    padding-inline: var(--felt-density-space-xl, var(--felt-space-xl));
+    padding-block: var(--felt-density-space-md, var(--felt-space-md));
     border: 0;
     border-radius: var(--felt-border-radius-interactive-action);
     background: var(--_cta-fill);
@@ -51,7 +51,7 @@
     &:focus-visible {
       outline: var(--felt-border-width-interactive-focus-ring) solid
         var(--felt-color-border-focus-ring);
-      outline-offset: var(--felt-space-fluid-xxs);
+      outline-offset: var(--felt-space-xxs);
     }
   }
 
@@ -134,7 +134,7 @@
     &:active,
     &:focus-visible {
       --_cta-text: var(--felt-color-text-interactive-hover);
-      --_cta-gap: var(--felt-space-fluid-md);
+      --_cta-gap: var(--felt-space-md);
 
       & .cta-label {
         text-decoration-color: var(--felt-color-text-decoration-hover);

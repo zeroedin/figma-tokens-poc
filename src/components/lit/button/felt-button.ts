@@ -1,6 +1,6 @@
-import { LitElement, html, unsafeCSS } from 'lit';
-import hostStyles from '@felt/styles/button.host.js';
-import styles from '@felt/styles/button.js';
+import { LitElement, html } from 'lit';
+import hostStyles from '@felt/styles/button.host.css' with { type: 'css' };
+import styles from '@felt/styles/button.css' with { type: 'css' };
 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'close';
 type ButtonType = 'button' | 'submit' | 'reset';
@@ -57,7 +57,7 @@ let referenceTargetId = 0;
  * another native submit control in the form.
  */
 export class FeltButton extends LitElement {
-  static styles = [unsafeCSS(styles), unsafeCSS(hostStyles)];
+  static styles = [styles, hostStyles];
 
   static formAssociated = true;
 

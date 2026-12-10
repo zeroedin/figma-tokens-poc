@@ -10,18 +10,18 @@
 @layer components.menu {
   .menu {
     position: absolute;
-    inset-block-start: calc(100% + var(--felt-space-fluid-xs));
+    inset-block-start: calc(100% + var(--felt-space-xs));
     inset-inline-start: 0;
     z-index: 10;
     display: flex;
     flex-direction: column;
-    gap: var(--felt-space-fluid-xs);
+    gap: var(--felt-space-xs);
     min-inline-size: max-content;
     margin: 0;
-    padding: var(--felt-space-fluid-xs);
+    padding: var(--felt-space-xs);
     list-style: none;
     border-radius: var(--felt-border-radius-sm);
-    background: var(--felt-color-surface-floating);
+    background: var(--felt-color-surface-floating-primary);
     color: var(--felt-color-text-primary);
     box-shadow:
       var(--felt-effect-size-50) var(--felt-effect-size-70)
@@ -37,10 +37,10 @@
   felt-menu-item {
     display: flex;
     align-items: center;
-    gap: var(--felt-space-fluid-xs);
+    gap: var(--felt-space-xs);
     inline-size: 100%;
-    padding-inline: var(--felt-space-fluid-lg);
-    padding-block: var(--felt-space-fluid-sm);
+    padding-inline: var(--felt-space-lg);
+    padding-block: var(--felt-space-sm);
     border: 0;
     border-radius: var(--felt-border-radius-xs);
     background: var(--felt-color-fill-interactive-subtle-default);

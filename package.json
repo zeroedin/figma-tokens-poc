@@ -8,14 +8,14 @@
     "node": ">=24.9.0"
   },
   "scripts": {
-    "tokens": "node scripts/setup-tokens.js && node scripts/sync-tokens.js && node scripts/density-scope.js",
+    "tokens": "node scripts/sync-tokens.js",
     "css": "node scripts/copy-css.js",
     "icons": "node scripts/copy-icons.js",
     "vendor": "node scripts/copy-lit.js",
-    "clean:js": "node -e \"require('node:fs').rmSync('static/js',{recursive:true,force:true})\"",
-    "js": "npm run clean:js && tsc --project tsconfig.build.json",
-    "js:watch": "tsc --project tsconfig.build.json --watch --preserveWatchOutput",
-    "dev": "node scripts/copy-icons.js && node scripts/copy-lit.js && concurrently -k -n alloy,js,css \"alloy dev\" \"npm run js:watch\" \"node scripts/copy-css.js --watch\"",
+    "clean:js": "node scripts/clean-js.js",
+    "js": "npm run clean:js && tsc --project tsconfig.build.json && tsc --project tsconfig.site.json",
+    "js:watch": "concurrently -k -n components,site \"tsc --project tsconfig.build.json --watch --preserveWatchOutput\" \"tsc --project tsconfig.site.json --watch --preserveWatchOutput\"",
+    "dev": "node scripts/sync-tokens.js && node scripts/copy-icons.js && node scripts/copy-lit.js && concurrently -k -n alloy,js,css \"alloy dev\" \"npm run js:watch\" \"node scripts/copy-css.js --watch\"",
     "build": "npm run tokens && npm run css && npm run icons && npm run vendor && npm run js && alloy build",
     "check": "node scripts/check-hardcoded.js && node scripts/check-token-refs.js",
     "typecheck": "tsc --noEmit"

@@ -41,9 +41,9 @@ Direction 1 only: keep the native shadow button for focus, keyboard, disabled, a
 
 ## Do not use felt-button for
 
-- Patterns that require a reliable cross-root `aria-controls` relation: tabs, combobox/listbox, scrollbar, or a panel outside the shadow root that users must navigate to from the button. felt-button is atomic and cannot contain the panel. Use a light-DOM native button or a Direction 2 host-as-button in the same tree as the panel, or a composite/disclosure component that owns the panel inside its own shadow root.
+- Patterns that require a reliable cross-root `aria-controls` relation: tabs, combobox/listbox, scrollbar, or a panel outside the shadow root that users must navigate to from the button. felt-button is atomic and cannot contain the panel. Use a native light-DOM button or a component that owns both the trigger and the panel.
 - Submit buttons that must be `SubmitEvent.submitter`, include `name`/`value` in `FormData`, honor `form*` overrides, or participate in native implicit Enter ([WICG/webcomponents#814](https://github.com/WICG/webcomponents/issues/814)). Use a native button or a light-DOM/proxy architecture, or add a form-level Enter handler with the documented caveats.
-- Composite roles (`tab`, `menuitem`, `option`). felt-button is always a native button; use a Direction 2 host-as-button component for composite children.
+- Composite roles (`tab`, `menuitem`, `option`). felt-button is always a native button; use a component designed for composite children.
 - `aria-owns`, `aria-activedescendant`, or `aria-flowto` relationships; these are not forwarded.
 
 ## Accessibility gaps
@@ -91,7 +91,6 @@ Status: Chromium has a positive signal; Gecko and WebKit have no signal; it is n
 | **Direction 1 only (current)** | No | Needs another native submit | Yes | No | No | `null` |
 | **FACE + persistent proxy** | Yes | Yes | Yes | Yes | Yes | Proxy |
 | **FACE-only `requestSubmit`** (RHDS-like) | No | No | Yes | No | No | `null` |
-| **Host-as-button** (Direction 2) | No | Scripted | Yes | Scripted | Scripted | Host-restricted |
 | **Hidden proxy only** (Direction 3) | Yes | Yes | No | Yes | Yes | Proxy |
 
 ## Implementation notes
@@ -136,7 +135,7 @@ Status: Chromium has a positive signal; Gecko and WebKit have no signal; it is n
 - `name`/`value` and `form*` overrides are lost.
 - Implicit Enter requires another native submit control.
 - `referenceTarget` support is limited. It can empty `ElementInternals.labels`; the DOM label lookup compensates. External IDL reflection may still return the host even where the accessibility tree redirects to the inner button; verify the computed name in the target browser.
-- `ariaControlsElements` is assigned, but Chrome 158 does not expose an `aria-controls` relation in the AX tree for a Direction 1 shadow button targeting a parent-document panel, even with a visible panel. The content attribute exposes it only when the target is in the same tree; the element-reflection property produced an empty relation even in the same tree in the research harness. Same-tree buttons (native light DOM, Direction 2 host-as-button) and same-shadow-root panels do expose it. `aria-expanded` remains the reliable state signal. A fully native controls relationship requires a same-tree architecture.
+- `ariaControlsElements` is assigned, but Chrome 158 does not expose an `aria-controls` relation in the AX tree for a Direction 1 shadow button targeting a parent-document panel, even with a visible panel. The content attribute exposes it only when the target is in the same tree; the element-reflection property produced an empty relation even in the same tree in the research harness. Native light-DOM buttons in the same tree expose it. `aria-expanded` remains the reliable state signal. A fully native controls relationship requires a same-tree architecture.
 - `ariaDetailsElements` also produced an empty AX `details` relation in the same harness. Name and description reflection (`ariaLabelledByElements`/`ariaDescribedByElements`) did expose in the AX tree.
 - The host keeps the delegated ARIA attributes while `role="none"` suppresses it from the accessibility tree. Automated checks may still flag ARIA on the host; removing the attributes after forwarding, as RHDS does, is a future option.
 - The reference observer is per button and watches broad roots; a production version should share root observers across buttons.

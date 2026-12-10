@@ -62,7 +62,7 @@
         </micro-lighter>
         {%- endif -%}
       {%- endfor -%}
-      <p>The shared file serves both renderings: linked for HTML, inlined with <code>unsafeCSS</code> for Lit. The <code>.plain.css</code> file is document-only rules for the plain markup, linked only where that markup renders. The <code>.host.css</code> file is Lit-only: <code>:host</code>, <code>slot</code>, and <code>::slotted()</code> cannot match in document CSS, so the element imports it separately.</p>
+      <p>The shared file serves both renderings: linked for HTML and imported as a CSS module script (<code>with { type: 'css' }</code>) for Lit. The <code>.plain.css</code> file is document-only rules for the plain markup, linked only where that markup renders. The <code>.host.css</code> file is Lit-only: <code>:host</code>, <code>slot</code>, and <code>::slotted()</code> cannot match in document CSS, so the element imports it separately.</p>
     </felt-tab>
   </felt-tabs>
 </section>

@@ -1,7 +1,7 @@
-import { LitElement, html, nothing, unsafeCSS } from 'lit';
-import hostStyles from '@felt/styles/menu-toggle.host.js';
-import menuStyles from '@felt/styles/menu.js';
-import styles from '@felt/styles/menu-toggle.js';
+import { LitElement, html, nothing } from 'lit';
+import hostStyles from '@felt/styles/menu-toggle.host.css' with { type: 'css' };
+import menuStyles from '@felt/styles/menu.css' with { type: 'css' };
+import styles from '@felt/styles/menu-toggle.css' with { type: 'css' };
 import '../icon/felt-icon.js';
 
 /**
@@ -14,7 +14,7 @@ import '../icon/felt-icon.js';
  * .menu is absolute inside the shadow root. There is no .menu-toggle wrapper.
  */
 export class FeltMenuToggle extends LitElement {
-  static styles = [unsafeCSS(styles), unsafeCSS(menuStyles), unsafeCSS(hostStyles)];
+  static styles = [styles, menuStyles, hostStyles];
 
   static shadowRootOptions = {
     ...LitElement.shadowRootOptions,
